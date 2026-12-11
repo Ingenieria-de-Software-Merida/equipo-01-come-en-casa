@@ -1,8 +1,8 @@
-# <Nombre del proyecto> · MVP
+# Come en Casa · MVP
 
-<Una frase: qué sistema es y qué parte se ha construido en este MVP.>
+Plataforma de pedidos y reparto de comida a domicilio para restaurantes locales; este MVP implementa el flujo central de pedidos, tiempos límite, reparto, valoraciones y liquidaciones.
 
-Equipo o estudiante: <nombres> · Ingeniería del Software · Centro Universitario de Mérida · Curso 2026–2027
+Equipo o estudiante: Equipo 1 (Jose Antonio, Eduardo, Antonio, Hassana y Gonzalo) · Ingeniería del Software · Centro Universitario de Mérida · Curso 2026–2027
 
 > **Plantilla.** Los apartados A a D explican qué trae la plantilla, qué se hace el primer día y el tutorial. El tutorial no es parte de vuestro trabajo: se borra antes de la v1.0.0, y con él este recuadro y los apartados A a D. Los apartados 1 a 6 son vuestro README: sustituid cada texto entre `< >` y no dejéis ninguno vacío.
 
