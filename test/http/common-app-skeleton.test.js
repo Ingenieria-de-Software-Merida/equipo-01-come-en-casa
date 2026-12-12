@@ -17,7 +17,7 @@ describe('Común · Esqueleto del backend (createApp)', () => {
         expect(deps.pedidos).toBeInstanceOf(InMemoryRepository);
         expect(deps.repartos).toBeInstanceOf(InMemoryRepository);
         expect(deps.valoraciones).toBeInstanceOf(InMemoryRepository);
-        expect(typeof deps.clock).toBe('function');
+        expect(typeof deps.clock).toBe('object');
     });
 
     test('Común · convierte BusinessRuleError en respuesta HTTP con su código y reason', async () => {
