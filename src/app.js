@@ -1,5 +1,7 @@
 const express = require('express');
 const { BusinessRuleError } = require('./domain/BusinessRuleError');
+const { InMemoryRepository } = require('./repositories/InMemoryRepository');
+const { systemClock } = require('./clock');
 // Tutorial HU-12: estas tres líneas se borran antes de la v1.0.0.
 const { GeneralBookingPolicy } = require('./services/GeneralBookingPolicy');
 const { RoomBookingService } = require('./services/RoomBookingService');
@@ -14,39 +16,65 @@ const { createRoomBookingRoutes } = require('./http/roomBookingRoutes');
  *   que necesitan las rutas de cada historia.
  * @returns {import('express').Express} La aplicación, lista para escuchar o para probar.
  */
-function createApp(dependencies = {}) {
-  const app = express();
-  app.use(express.json());
+function createApp(dependencies = {})
+{
+    const app = express();
+    app.use(express.json());
 
-  // Rutas de cada historia (capa http): se crea su servicio con sus dependencias y se
-  // montan sus rutas.
-  // Tutorial HU-12 · Reservar sala: este bloque se borra antes de la v1.0.0.
-  const roomBookingService = new RoomBookingService({
-    rooms: dependencies.rooms,
-    bookings: dependencies.bookings,
-    notices: dependencies.notices,
-    policy: new GeneralBookingPolicy({ clock: dependencies.clock }),
-  });
-  app.use('/room-bookings', createRoomBookingRoutes(roomBookingService));
+    const deps = {
+        ...dependencies,
+        clientes: dependencies.clientes || new InMemoryRepository(),
+        restaurantes: dependencies.restaurantes || new InMemoryRepository(),
+        platos: dependencies.platos || new InMemoryRepository(),
+        promociones: dependencies.promociones || new InMemoryRepository(),
+        repartidores: dependencies.repartidores || new InMemoryRepository(),
+        pedidos: dependencies.pedidos || new InMemoryRepository(),
+        repartos: dependencies.repartos || new InMemoryRepository(),
+        valoraciones: dependencies.valoraciones || new InMemoryRepository(),
+        clock: dependencies.clock || systemClock,
+    };
+    app.locals.dependencies = deps;
 
-  app.use((req, res) => {
-    res.status(404).json({ reason: `No existe ${req.method} ${req.path}` });
-  });
+    // Rutas de cada historia (capa http): se crea su servicio con sus dependencias y se
+    // montan sus rutas.
+    // Tutorial HU-12 · Reservar sala: este bloque se borra antes de la v1.0.0.
+    const roomBookingService = new RoomBookingService({
+        rooms: deps.rooms,
+        bookings: deps.bookings,
+        notices: deps.notices,
+        policy: new GeneralBookingPolicy({ clock: deps.clock }),
+    });
 
-  // Convierte los errores en respuestas: un BusinessRuleError lleva su código y su motivo.
-  // eslint-disable-next-line no-unused-vars
-  app.use((error, req, res, next) => {
-    if (error instanceof BusinessRuleError) {
-      res.status(error.status).json({ reason: error.message });
-    } else if (error.type === 'entity.parse.failed') {
-      res.status(400).json({ reason: 'El cuerpo de la petición no es JSON válido' });
-    } else {
-      console.error(error);
-      res.status(500).json({ reason: 'Error interno del servidor' });
+    app.use('/room-bookings', createRoomBookingRoutes(roomBookingService));
+
+    if(typeof dependencies.registerRoutes === 'function')
+    {
+        dependencies.registerRoutes(app, deps);
     }
-  });
 
-  return app;
+    app.use((req, res) => {
+        res.status(404).json({ reason: `No existe ${req.method} ${req.path}` });
+    });
+
+    // Convierte los errores en respuestas: un BusinessRuleError lleva su código y su motivo.
+    // eslint-disable-next-line no-unused-vars
+    app.use((error, req, res, next) => {
+        if(error instanceof BusinessRuleError)
+        {
+            res.status(error.status || 400).json({ reason: error.message });
+        }
+        else if(error.type === 'entity.parse.failed')
+        {
+            res.status(400).json({ reason: 'El cuerpo de la petición no es JSON válido' });
+        }
+        else
+        {
+            console.error(error);
+            res.status(500).json({ reason: 'Error interno del servidor' });
+        }
+    });
+
+    return app;
 }
 
 module.exports = { createApp };
