@@ -181,8 +181,15 @@ Estructura del código:
 
 ## 6. Datos precargados
 
-<Qué datos trae `data/preloaded.json` y para qué sirve cada uno: con qué historia y con qué petición del apartado 2 se pueden probar.>
+Al arrancar el servidor (`npm start`), `data/preloaded.json` carga en memoria las colecciones iniciales de **Come en Casa** (SDD 3.1) para permitir probar los casos de éxito y rechazo de las cinco historias del MVP:
 
 | Colección | Qué contiene | Historia que lo usa |
 |---|---|---|
-| `<colección>` | <por ejemplo, 3 salas y 2 reservas activas del grupo G1> | HU-xx |
+| `clientes` | 2 clientes (`CLI-01` con primer pedido sin usar y `CLI-02` con primer pedido ya usado) | HU-07, HU-16 |
+| `restaurantes` | 3 locales (`RES-01` operativo con margen de cierre de 15 min, `RES-02` con cierre próximo y `RES-03` con pausa activa) | HU-07, HU-04, HU-08 |
+| `platos` | 3 platos (`PLA-01` de 18,50 € y `PLA-02` de 9,50 € en `RES-01`; `PLA-03` de 42,00 € en `RES-02` para superar el tope de 40 € en efectivo) | HU-07 |
+| `promociones` | 1 cupón activo (`BIENVENIDA10`, 3,00 € de descuento) para validar la regla de promoción única | HU-07 |
+| `repartidores` | 2 repartidores activos (`REP-01` sin rechazos y `REP-02` con 5 rechazos consecutivos en el umbral de penalización) | HU-12, HU-16 |
+| `pedidos` | 6 pedidos: `PED-01` y `PED-02` en `PENDIENTE_ACEPTACION` (vigente y expirado), `PED-03` y `PED-04` en `EN_PREPARACION`, y `PED-05` y `PED-06` en `ENTREGADO` (< 24 h y > 24 h) | HU-07, HU-08, HU-12, HU-16 |
+| `repartos` | 2 ofertas en estado `OFERTADO` (`RPT-01` dentro de los 60 s y `RPT-02` expirada) | HU-12 |
+| `valoraciones` | 1 valoración previa (`VAL-01` sobre `PED-06`, entregada hace más de 24 h) para probar el bloqueo de edición fuera de plazo | HU-16 |
