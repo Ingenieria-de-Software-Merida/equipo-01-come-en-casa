@@ -1,6 +1,7 @@
 class Promocion
 {
-    constructor({
+    constructor(
+    {
         codigo,
         descuento_porcentaje = 0,
         descuento_fijo = 0,
@@ -23,4 +24,6 @@ class Promocion
     }
 }
 
-module.exports = { Promocion };
+module.exports = {
+    Promocion
+};

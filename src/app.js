@@ -1,9 +1,27 @@
-const { PedidoRepositorio } = require('./repositories/PedidoRepositorio');
-const { PromocionRepositorio } = require('./repositories/PromocionRepositorio');
-const { InMemoryPasarelaPago } = require('./services/InMemoryPasarelaPago');
-const { InMemoryNotificaciones } = require('./services/InMemoryNotificaciones');
-const { PedidoServicio } = require('./services/PedidoServicio');
-const { createPedidoRoutes } = require('./http/pedidoRoutes');
+const
+{
+    PedidoRepositorio
+} = require('./repositories/PedidoRepositorio');
+const
+{
+    PromocionRepositorio
+} = require('./repositories/PromocionRepositorio');
+const
+{
+    InMemoryPasarelaPago
+} = require('./services/InMemoryPasarelaPago');
+const
+{
+    InMemoryNotificaciones
+} = require('./services/InMemoryNotificaciones');
+const
+{
+    PedidoServicio
+} = require('./services/PedidoServicio');
+const
+{
+    createPedidoRoutes
+} = require('./http/pedidoRoutes');
 const express = require('express');
 const
 {
@@ -103,7 +121,8 @@ function createApp(dependencies = {})
 
     app.use('/deliveries', createRepartoRoutes(repartoServicio));
 
-    const pedidoServicio = new PedidoServicio({
+    const pedidoServicio = new PedidoServicio(
+    {
         pedidos: deps.pedidos,
         restaurantes: deps.restaurantes,
         platos: deps.platos,

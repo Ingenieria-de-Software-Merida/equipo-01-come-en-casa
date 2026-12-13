@@ -1,12 +1,18 @@
-const { InMemoryRepository } = require('./InMemoryRepository');
-const { Pedido } = require('../domain/Pedido');
+const
+{
+    InMemoryRepository
+} = require('./InMemoryRepository');
+const
+{
+    Pedido
+} = require('../domain/Pedido');
 
 class PedidoRepositorio extends InMemoryRepository
 {
     save(pedido)
     {
         const entidad = pedido instanceof Pedido ? pedido : new Pedido(pedido);
-        if(entidad.id === undefined && entidad.id_pedido !== undefined)
+        if (entidad.id === undefined && entidad.id_pedido !== undefined)
         {
             entidad.id = entidad.id_pedido;
         }
@@ -24,4 +30,6 @@ class PedidoRepositorio extends InMemoryRepository
     }
 }
 
-module.exports = { PedidoRepositorio };
+module.exports = {
+    PedidoRepositorio
+};

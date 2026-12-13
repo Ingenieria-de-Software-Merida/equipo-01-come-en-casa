@@ -1,12 +1,18 @@
-const { InMemoryRepository } = require('./InMemoryRepository');
-const { Promocion } = require('../domain/Promocion');
+const
+{
+    InMemoryRepository
+} = require('./InMemoryRepository');
+const
+{
+    Promocion
+} = require('../domain/Promocion');
 
 class PromocionRepositorio extends InMemoryRepository
 {
     save(promocion)
     {
         const entidad = promocion instanceof Promocion ? promocion : new Promocion(promocion);
-        if(entidad.id === undefined && entidad.codigo !== undefined)
+        if (entidad.id === undefined && entidad.codigo !== undefined)
         {
             entidad.id = entidad.codigo;
         }
@@ -15,7 +21,7 @@ class PromocionRepositorio extends InMemoryRepository
 
     findByCodigo(codigo)
     {
-        if(!codigo)
+        if (!codigo)
         {
             return null;
         }
@@ -23,4 +29,6 @@ class PromocionRepositorio extends InMemoryRepository
     }
 }
 
-module.exports = { PromocionRepositorio };
+module.exports = {
+    PromocionRepositorio
+};

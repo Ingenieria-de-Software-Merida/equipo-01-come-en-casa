@@ -1,10 +1,14 @@
-const { MetodoPago } = require('./estados');
+const
+{
+    MetodoPago
+} = require('./estados');
 
 const LIMITE_EFECTIVO = 40;
 
 class Pago
 {
-    constructor({
+    constructor(
+    {
         id_pago = null,
         id_pedido,
         metodo_pago,
@@ -25,4 +29,7 @@ class Pago
     }
 }
 
-module.exports = { Pago, LIMITE_EFECTIVO };
+module.exports = {
+    Pago,
+    LIMITE_EFECTIVO
+};

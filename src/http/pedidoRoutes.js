@@ -10,7 +10,8 @@ function createPedidoRoutes(service)
 {
     const routes = express.Router();
 
-    routes.post('/', (req, res) => {
+    routes.post('/', (req, res) =>
+    {
         const pedido = service.crearPedido(req.body);
         res.status(201).json(pedido);
     });
@@ -18,4 +19,6 @@ function createPedidoRoutes(service)
     return routes;
 }
 
-module.exports = { createPedidoRoutes };
+module.exports = {
+    createPedidoRoutes
+};

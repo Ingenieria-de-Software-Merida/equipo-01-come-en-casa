@@ -1,11 +1,26 @@
-const { BusinessRuleError } = require('../domain/BusinessRuleError');
-const { Pedido, GASTOS_ENVIO_BASE } = require('../domain/Pedido');
-const { Pago } = require('../domain/Pago');
-const { EstadoPedido, MetodoPago } = require('../domain/estados');
+const
+{
+    BusinessRuleError
+} = require('../domain/BusinessRuleError');
+const
+{
+    Pedido,
+    GASTOS_ENVIO_BASE
+} = require('../domain/Pedido');
+const
+{
+    Pago
+} = require('../domain/Pago');
+const
+{
+    EstadoPedido,
+    MetodoPago
+} = require('../domain/estados');
 
 class PedidoServicio
 {
-    constructor({
+    constructor(
+    {
         pedidos,
         restaurantes,
         platos,
@@ -26,7 +41,8 @@ class PedidoServicio
 
     crearPedido(datos)
     {
-        const {
+        const
+        {
             id_cliente,
             id_restaurante,
             lineas = [],
@@ -34,9 +50,10 @@ class PedidoServicio
             codigo_promo = null,
             codigos_promo = null,
             distancia_km = 0,
-        } = datos || {};
+        } = datos ||
+        {};
 
-        if(!id_cliente || !id_restaurante || !Array.isArray(lineas) || lineas.length === 0)
+        if (!id_cliente || !id_restaurante || !Array.isArray(lineas) || lineas.length === 0)
         {
             throw new BusinessRuleError(400, 'Faltan datos obligatorios para crear el pedido');
         }
@@ -45,7 +62,7 @@ class PedidoServicio
             this.restaurantes.findById(id_restaurante) ||
             this.restaurantes.findAll((r) => r.id_restaurante === id_restaurante)[0];
 
-        if(!restaurante)
+        if (!restaurante)
         {
             throw new BusinessRuleError(404, 'Restaurante no encontrado');
         }
@@ -53,16 +70,20 @@ class PedidoServicio
         const ahora = this.clock.now();
         this._validarCierreCocina(restaurante, ahora);
 
-        const { subtotal, maxTcocina } = this._resolverLineas(lineas);
+        const
+        {
+            subtotal,
+            maxTcocina
+        } = this._resolverLineas(lineas);
         const esPrimerPedido = this.pedidos.esPrimerPedido(id_cliente);
 
-        const listaPromos = Array.isArray(codigos_promo)
-            ? codigos_promo.filter(Boolean)
-            : codigo_promo
-              ? [codigo_promo]
-              : [];
+        const listaPromos = Array.isArray(codigos_promo) ?
+            codigos_promo.filter(Boolean) :
+            codigo_promo ?
+            [codigo_promo] :
+            [];
 
-        if(listaPromos.length > 1 || (esPrimerPedido && listaPromos.length >= 1))
+        if (listaPromos.length > 1 || (esPrimerPedido && listaPromos.length >= 1))
         {
             throw new BusinessRuleError(400, 'Solo se autoriza una promoción por pedido');
         }
@@ -71,28 +92,29 @@ class PedidoServicio
         let importeTotal = Number((subtotal + gastosEnvio).toFixed(2));
         let promoAplicada = null;
 
-        if(listaPromos.length === 1)
+        if (listaPromos.length === 1)
         {
             const promo = this.promociones.findByCodigo(listaPromos[0]);
-            if(!promo)
+            if (!promo)
             {
                 throw new BusinessRuleError(404, 'Código promocional no válido o inactivo');
             }
             promoAplicada = promo.codigo;
-            if(promo.envio_gratis)
+            if (promo.envio_gratis)
             {
                 gastosEnvio = 0;
             }
             importeTotal = promo.aplicar(subtotal, GASTOS_ENVIO_BASE);
         }
 
-        const pago = new Pago({
+        const pago = new Pago(
+        {
             id_pedido: null,
             metodo_pago,
             importe: importeTotal,
         });
 
-        if(pago.excedeLimiteEfectivo())
+        if (pago.excedeLimiteEfectivo())
         {
             throw new BusinessRuleError(400, 'Los pagos en mano no pueden exceder los 40 €');
         }
@@ -100,12 +122,13 @@ class PedidoServicio
         const tiempoEstimadoMin = Math.round(maxTcocina + (Number(distancia_km) / 20) * 60);
         const idPedido = `PED-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
 
-        if(metodo_pago !== MetodoPago.EFECTIVO && this.pasarelaPago)
+        if (metodo_pago !== MetodoPago.EFECTIVO && this.pasarelaPago)
         {
             this.pasarelaPago.cobrarPedido(idPedido, importeTotal, metodo_pago);
         }
 
-        const pedido = new Pedido({
+        const pedido = new Pedido(
+        {
             id_pedido: idPedido,
             id_cliente,
             id_restaurante,
@@ -122,7 +145,7 @@ class PedidoServicio
 
         this.pedidos.save(pedido);
 
-        if(this.notificaciones)
+        if (this.notificaciones)
         {
             this.notificaciones.notificar(
                 id_restaurante,
@@ -136,7 +159,7 @@ class PedidoServicio
 
     _validarCierreCocina(restaurante, ahora)
     {
-        if(!restaurante.horario_cierre)
+        if (!restaurante.horario_cierre)
         {
             return;
         }
@@ -147,7 +170,7 @@ class PedidoServicio
         const margenMin = Number(restaurante.margen_cierre_min ?? 15);
         const diffMin = (cierre.getTime() - new Date(ahora).getTime()) / (60 * 1000);
 
-        if(diffMin < margenMin)
+        if (diffMin < margenMin)
         {
             throw new BusinessRuleError(
                 400,
@@ -161,7 +184,7 @@ class PedidoServicio
         let subtotal = 0;
         let maxTcocina = 0;
 
-        for(const linea of lineas)
+        for (const linea of lineas)
         {
             const plato =
                 this.platos.findById(linea.id_plato) ||
@@ -169,19 +192,24 @@ class PedidoServicio
 
             const precio = plato ? Number(plato.precio) : Number(linea.precio || 0);
             const cantidad = Number(linea.cantidad || 1);
-            const tcocina = plato
-                ? Number(plato.tiempo_preparacion_min || 0)
-                : Number(linea.tiempo_preparacion_min || 0);
+            const tcocina = plato ?
+                Number(plato.tiempo_preparacion_min || 0) :
+                Number(linea.tiempo_preparacion_min || 0);
 
             subtotal += precio * cantidad;
-            if(tcocina > maxTcocina)
+            if (tcocina > maxTcocina)
             {
                 maxTcocina = tcocina;
             }
         }
 
-        return { subtotal, maxTcocina };
+        return {
+            subtotal,
+            maxTcocina
+        };
     }
 }
 
-module.exports = { PedidoServicio };
+module.exports = {
+    PedidoServicio
+};
