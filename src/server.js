@@ -11,22 +11,62 @@ const
 {
     InMemoryRepository
 } = require('./repositories/InMemoryRepository');
+const
+{
+    RestauranteRepositorio
+} = require('./repositories/RestauranteRepositorio');
+const
+{
+    PedidoRepositorio
+} = require('./repositories/PedidoRepositorio');
+const
+{
+    PromocionRepositorio
+} = require('./repositories/PromocionRepositorio');
+const
+{
+    RepartoRepositorio
+} = require('./repositories/RepartoRepositorio');
+const
+{
+    RepartidorRepositorio
+} = require('./repositories/RepartidorRepositorio');
+const
+{
+    ValoracionRepositorio
+} = require('./repositories/ValoracionRepositorio');
+const
+{
+    InMemoryPasarelaPago
+} = require('./services/InMemoryPasarelaPago');
 
 const PORT = process.env.PORT || 3000;
+
+const clientes = (data.clientes || []).map((c) => (
+{
+    ...c,
+    id: c.id || c.id_cliente,
+}));
+
+const platos = (data.platos || []).map((p) => (
+{
+    ...p,
+    id: p.id || p.id_plato,
+}));
 
 // Aquí se crean los repositorios en memoria con los datos precargados, el reloj real
 // y las implementaciones falsas de los servicios externos.
 const app = createApp(
 {
-    // Repositorios iniciales de Come en Casa (SDD 3.1, 5.1–5.3)
-    clientes: new InMemoryRepository(data.clientes || []),
-    restaurantes: new InMemoryRepository(data.restaurantes || []),
-    platos: new InMemoryRepository(data.platos || []),
-    promociones: new InMemoryRepository(data.promociones || []),
-    repartidores: new InMemoryRepository(data.repartidores || []),
-    pedidos: new InMemoryRepository(data.pedidos || []),
-    repartos: new InMemoryRepository(data.repartos || []),
-    valoraciones: new InMemoryRepository(data.valoraciones || []),
+    clientes: new InMemoryRepository(clientes),
+    restaurantes: new RestauranteRepositorio(data.restaurantes || []),
+    platos: new InMemoryRepository(platos),
+    promociones: new PromocionRepositorio(data.promociones || []),
+    repartidores: new RepartidorRepositorio(data.repartidores || []),
+    pedidos: new PedidoRepositorio(data.pedidos || []),
+    repartos: new RepartoRepositorio(data.repartos || []),
+    valoraciones: new ValoracionRepositorio(data.valoraciones || []),
+    pasarelaPago: new InMemoryPasarelaPago(),
     clock: systemClock,
 });
 
