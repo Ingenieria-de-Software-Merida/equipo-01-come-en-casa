@@ -75,19 +75,6 @@ const
 {
     createRepartoRoutes
 } = require('./http/repartoRoutes');
-// Tutorial HU-12: estas tres líneas se borran antes de la v1.0.0.
-const
-{
-    GeneralBookingPolicy
-} = require('./services/GeneralBookingPolicy');
-const
-{
-    RoomBookingService
-} = require('./services/RoomBookingService');
-const
-{
-    createRoomBookingRoutes
-} = require('./http/roomBookingRoutes');
 
 /**
  * Crea la aplicación Express sin ponerla en marcha.
@@ -121,19 +108,6 @@ function createApp(dependencies = {})
 
     // Rutas de cada historia (capa http): se crea su servicio con sus dependencias y se
     // montan sus rutas.
-    // Tutorial HU-12 · Reservar sala: este bloque se borra antes de la v1.0.0.
-    const roomBookingService = new RoomBookingService(
-    {
-        rooms: deps.rooms,
-        bookings: deps.bookings,
-        notices: deps.notices,
-        policy: new GeneralBookingPolicy(
-        {
-            clock: deps.clock
-        }),
-    });
-
-    app.use('/room-bookings', createRoomBookingRoutes(roomBookingService));
 
     const repartoServicio = new RepartoServicio(
     {
