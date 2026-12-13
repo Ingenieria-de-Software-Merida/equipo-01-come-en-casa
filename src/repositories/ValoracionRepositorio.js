@@ -1,12 +1,18 @@
-const { InMemoryRepository } = require('./InMemoryRepository');
-const { Valoracion } = require('../domain/Valoracion');
+const
+{
+    InMemoryRepository
+} = require('./InMemoryRepository');
+const
+{
+    Valoracion
+} = require('../domain/Valoracion');
 
 class ValoracionRepositorio extends InMemoryRepository
 {
     save(valoracion)
     {
         const entidad = valoracion instanceof Valoracion ? valoracion : new Valoracion(valoracion);
-        if(entidad.id === undefined && entidad.id_valoracion !== undefined)
+        if (entidad.id === undefined && entidad.id_valoracion !== undefined)
         {
             entidad.id = entidad.id_valoracion;
         }
@@ -19,4 +25,6 @@ class ValoracionRepositorio extends InMemoryRepository
     }
 }
 
-module.exports = { ValoracionRepositorio };
+module.exports = {
+    ValoracionRepositorio
+};

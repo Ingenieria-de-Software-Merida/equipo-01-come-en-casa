@@ -2,7 +2,8 @@ const VENTANA_MODIFICACION_MS = 24 * 60 * 60 * 1000;
 
 class Valoracion
 {
-    constructor({
+    constructor(
+    {
         id_valoracion,
         id_pedido,
         id_cliente,
@@ -34,7 +35,7 @@ class Valoracion
     esModificable(ahora, ventanaMs = VENTANA_MODIFICACION_MS)
     {
         const referencia = this.entregado_en || this.creado_en;
-        if(!referencia)
+        if (!referencia)
         {
             return false;
         }
@@ -43,4 +44,7 @@ class Valoracion
     }
 }
 
-module.exports = { Valoracion, VENTANA_MODIFICACION_MS };
+module.exports = {
+    Valoracion,
+    VENTANA_MODIFICACION_MS
+};

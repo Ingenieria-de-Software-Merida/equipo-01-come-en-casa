@@ -1,6 +1,15 @@
-const { ValoracionRepositorio } = require('./repositories/ValoracionRepositorio');
-const { ValoracionServicio } = require('./services/ValoracionServicio');
-const { createValoracionRoutes } = require('./http/valoracionRoutes');
+const
+{
+    ValoracionRepositorio
+} = require('./repositories/ValoracionRepositorio');
+const
+{
+    ValoracionServicio
+} = require('./services/ValoracionServicio');
+const
+{
+    createValoracionRoutes
+} = require('./http/valoracionRoutes');
 const
 {
     RestauranteRepositorio
@@ -157,7 +166,8 @@ function createApp(dependencies = {})
 
     app.use('/restaurants', createRestauranteRoutes(restauranteServicio));
 
-    const valoracionServicio = new ValoracionServicio({
+    const valoracionServicio = new ValoracionServicio(
+    {
         valoraciones: deps.valoraciones,
         pedidos: deps.pedidos,
         repartidores: deps.repartidores,

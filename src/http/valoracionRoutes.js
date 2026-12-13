@@ -25,4 +25,6 @@ function createValoracionRoutes(service)
     return routes;
 }
 
-module.exports = { createValoracionRoutes };
+module.exports = {
+    createValoracionRoutes
+};
