@@ -1,8 +1,12 @@
-const { EstadoAprobacion } = require('./estados');
+const
+{
+    EstadoAprobacion
+} = require('./estados');
 
 class Restaurante
 {
-    constructor({
+    constructor(
+    {
         id_restaurante,
         id_usuario = null,
         nombre,
@@ -33,7 +37,7 @@ class Restaurante
 
     estaPausado(ahora)
     {
-        if(!this.pausa_hasta)
+        if (!this.pausa_hasta)
         {
             return false;
         }
@@ -50,4 +54,6 @@ class Restaurante
     }
 }
 
-module.exports = { Restaurante };
+module.exports = {
+    Restaurante
+};

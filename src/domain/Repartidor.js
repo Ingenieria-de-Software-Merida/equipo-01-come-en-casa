@@ -2,7 +2,8 @@ const LIMITE_RECHAZOS_CONSECUTIVOS = 5;
 
 class Repartidor
 {
-    constructor({
+    constructor(
+    {
         id_repartidor,
         id_usuario = null,
         nombre,
@@ -36,7 +37,7 @@ class Repartidor
     registrarRechazo()
     {
         this.rechazos_consecutivos += 1;
-        if(this.tienePenalizacionPorRechazos())
+        if (this.tienePenalizacionPorRechazos())
         {
             this.prioridad = Math.max(1, this.prioridad - 1);
         }
@@ -49,4 +50,7 @@ class Repartidor
     }
 }
 
-module.exports = { Repartidor, LIMITE_RECHAZOS_CONSECUTIVOS };
+module.exports = {
+    Repartidor,
+    LIMITE_RECHAZOS_CONSECUTIVOS
+};

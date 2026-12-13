@@ -1,8 +1,12 @@
-const { EstadoPedido } = require('./estados');
+const
+{
+    EstadoPedido
+} = require('./estados');
 
 class Pedido
 {
-    constructor({
+    constructor(
+    {
         id_pedido,
         id_cliente,
         id_restaurante,
@@ -34,4 +38,6 @@ class Pedido
     }
 }
 
-module.exports = { Pedido };
+module.exports = {
+    Pedido
+};

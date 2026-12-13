@@ -1,8 +1,14 @@
-const { BusinessRuleError } = require('../domain/BusinessRuleError');
+const
+{
+    BusinessRuleError
+} = require('../domain/BusinessRuleError');
 
 class InMemoryPasarelaPago
 {
-    constructor({ fallarSiguienteCobro = false } = {})
+    constructor(
+    {
+        fallarSiguienteCobro = false
+    } = {})
     {
         this.fallarSiguienteCobro = fallarSiguienteCobro;
         this.cobros = [];
@@ -11,7 +17,7 @@ class InMemoryPasarelaPago
 
     cobrarPedido(pedidoId, importe, metodoPago)
     {
-        if(this.fallarSiguienteCobro)
+        if (this.fallarSiguienteCobro)
         {
             this.fallarSiguienteCobro = false;
             throw new BusinessRuleError(502, 'Error al procesar el pago en la pasarela externa');
@@ -37,10 +43,12 @@ class InMemoryPasarelaPago
             importe,
             estado: 'REEMBOLSADO',
         };
-        
+
         this.reembolsos.push(devolucion);
         return devolucion;
     }
 }
 
-module.exports = { InMemoryPasarelaPago };
+module.exports = {
+    InMemoryPasarelaPago
+};

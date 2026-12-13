@@ -1,12 +1,18 @@
-const { InMemoryRepository } = require('./InMemoryRepository');
-const { Repartidor } = require('../domain/Repartidor');
+const
+{
+    InMemoryRepository
+} = require('./InMemoryRepository');
+const
+{
+    Repartidor
+} = require('../domain/Repartidor');
 
 class RepartidorRepositorio extends InMemoryRepository
 {
     save(repartidor)
     {
         const entidad = repartidor instanceof Repartidor ? repartidor : new Repartidor(repartidor);
-        if(entidad.id === undefined && entidad.id_repartidor !== undefined)
+        if (entidad.id === undefined && entidad.id_repartidor !== undefined)
         {
             entidad.id = entidad.id_repartidor;
         }
@@ -22,4 +28,6 @@ class RepartidorRepositorio extends InMemoryRepository
     }
 }
 
-module.exports = { RepartidorRepositorio };
+module.exports = {
+    RepartidorRepositorio
+};

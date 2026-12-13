@@ -1,4 +1,5 @@
-const EstadoPedido = Object.freeze({
+const EstadoPedido = Object.freeze(
+{
     PENDIENTE_ACEPTACION: 'PENDIENTE_ACEPTACION',
     EN_PREPARACION: 'EN_PREPARACION',
     LISTO_PARA_RECOGER: 'LISTO_PARA_RECOGER',
@@ -8,13 +9,15 @@ const EstadoPedido = Object.freeze({
     CANCELADO: 'CANCELADO',
 });
 
-const EstadoAprobacion = Object.freeze({
+const EstadoAprobacion = Object.freeze(
+{
     PENDIENTE: 'PENDIENTE',
     APROBADO: 'APROBADO',
     RECHAZADO: 'RECHAZADO',
 });
 
-const EstadoReparto = Object.freeze({
+const EstadoReparto = Object.freeze(
+{
     OFERTADO: 'OFERTADO',
     ACEPTADO: 'ACEPTADO',
     RECHAZADO: 'RECHAZADO',
@@ -22,7 +25,8 @@ const EstadoReparto = Object.freeze({
     COMPLETADO: 'COMPLETADO',
 });
 
-const MetodoPago = Object.freeze({
+const MetodoPago = Object.freeze(
+{
     TARJETA: 'TARJETA',
     BIZUM: 'BIZUM',
     EFECTIVO: 'EFECTIVO',

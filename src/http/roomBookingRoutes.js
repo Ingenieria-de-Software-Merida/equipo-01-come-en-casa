@@ -8,15 +8,19 @@ const express = require('express');
  * @param {import('../services/RoomBookingService').RoomBookingService} service
  * @returns {import('express').Router} Las rutas, para montarlas en /room-bookings.
  */
-function createRoomBookingRoutes(service) {
-  const routes = express.Router();
+function createRoomBookingRoutes(service)
+{
+    const routes = express.Router();
 
-  routes.post('/', (req, res) => {
-    const booking = service.book(req.body);
-    res.status(201).json(booking);
-  });
+    routes.post('/', (req, res) =>
+    {
+        const booking = service.book(req.body);
+        res.status(201).json(booking);
+    });
 
-  return routes;
+    return routes;
 }
 
-module.exports = { createRoomBookingRoutes };
+module.exports = {
+    createRoomBookingRoutes
+};

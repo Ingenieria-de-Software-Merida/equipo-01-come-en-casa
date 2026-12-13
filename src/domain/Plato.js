@@ -1,6 +1,7 @@
 class Plato
 {
-    constructor({
+    constructor(
+    {
         id_plato,
         id_restaurante,
         nombre,
@@ -20,4 +21,6 @@ class Plato
     }
 }
 
-module.exports = { Plato };
+module.exports = {
+    Plato
+};

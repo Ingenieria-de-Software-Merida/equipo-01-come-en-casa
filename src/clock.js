@@ -1,7 +1,7 @@
 function parseTimestamp(date)
 {
     const timestamp = new Date(date).getTime();
-    if(Number.isNaN(timestamp))
+    if (Number.isNaN(timestamp))
     {
         throw new Error(`Fecha inválida para el reloj: ${date}`);
     }
@@ -61,4 +61,7 @@ function fixedClock(initialDate)
     };
 }
 
-module.exports = { systemClock, fixedClock };
+module.exports = {
+    systemClock,
+    fixedClock
+};

@@ -1,5 +1,12 @@
-const { BusinessRuleError } = require('../domain/BusinessRuleError');
-const { Reparto, EstadoReparto } = require('../domain/Reparto');
+const
+{
+    BusinessRuleError
+} = require('../domain/BusinessRuleError');
+const
+{
+    Reparto,
+    EstadoReparto
+} = require('../domain/Reparto');
 
 class RepartoServicio
 {
@@ -10,7 +17,13 @@ class RepartoServicio
      * @param {import('../repositories/InMemoryRepository').InMemoryRepository} [deps.pedidos]
      * @param {{ now: () => Date, nowIso: () => string }} deps.clock
      */
-    constructor({ repartos, repartidores, pedidos = null, clock })
+    constructor(
+    {
+        repartos,
+        repartidores,
+        pedidos = null,
+        clock
+    })
     {
         this.repartos = repartos;
         this.repartidores = repartidores;
@@ -27,38 +40,42 @@ class RepartoServicio
      * @param {boolean} [opciones.aceptar=true]
      * @returns {object}
      */
-    aceptarOferta(idReparto, { id_repartidor, aceptar = true } = {})
+    aceptarOferta(idReparto,
     {
-        if(!idReparto)
+        id_repartidor,
+        aceptar = true
+    } = {})
+    {
+        if (!idReparto)
         {
             throw new BusinessRuleError(400, 'El identificador de la oferta es obligatorio');
         }
 
         const reparto = this.repartos.findById(idReparto);
-        if(!reparto)
+        if (!reparto)
         {
             throw new BusinessRuleError(404, 'Oferta de reparto no encontrada');
         }
 
-        if(reparto.estado !== EstadoReparto.OFERTADO)
+        if (reparto.estado !== EstadoReparto.OFERTADO)
         {
             throw new BusinessRuleError(409, 'La oferta de reparto ya no está pendiente');
         }
 
-        if(id_repartidor && id_repartidor !== reparto.id_repartidor)
+        if (id_repartidor && id_repartidor !== reparto.id_repartidor)
         {
             throw new BusinessRuleError(409, 'La oferta no corresponde al repartidor indicado');
         }
 
         const repartidor = this.repartidores.findById(reparto.id_repartidor);
-        if(!repartidor)
+        if (!repartidor)
         {
             throw new BusinessRuleError(404, 'Repartidor no encontrado');
         }
 
         const ahora = this.clock.now();
 
-        if(reparto.estaExpirado(ahora))
+        if (reparto.estaExpirado(ahora))
         {
             reparto.marcarExpirado(ahora);
             this.repartos.save(reparto);
@@ -74,7 +91,7 @@ class RepartoServicio
             );
         }
 
-        if(aceptar === false)
+        if (aceptar === false)
         {
             reparto.rechazar(ahora);
             this.repartos.save(reparto);
@@ -83,7 +100,10 @@ class RepartoServicio
             this.repartidores.save(repartidor);
 
             const reasignadoA = this._reasignarSiguiente(reparto.id_pedido, ahora);
-            return { reparto, reasignadoA };
+            return {
+                reparto,
+                reasignadoA
+            };
         }
 
         reparto.aceptar(ahora);
@@ -92,19 +112,22 @@ class RepartoServicio
         repartidor.registrarAceptacion();
         this.repartidores.save(repartidor);
 
-        if(this.pedidos)
+        if (this.pedidos)
         {
             const pedido =
                 this.pedidos.findById(reparto.id_pedido) ||
                 this.pedidos.findAll((p) => p.id_pedido === reparto.id_pedido)[0];
-            if(pedido)
+            if (pedido)
             {
                 pedido.id_repartidor = repartidor.id_repartidor;
                 this.pedidos.save(pedido);
             }
         }
 
-        return { reparto, repartidor };
+        return {
+            reparto,
+            repartidor
+        };
     }
 
     _reasignarSiguiente(idPedido, ahora)
@@ -113,14 +136,15 @@ class RepartoServicio
         const excluidos = previos.map((r) => r.id_repartidor);
         const candidatos = this.repartidores.findDisponibles(excluidos);
 
-        if(candidatos.length === 0)
+        if (candidatos.length === 0)
         {
             return null;
         }
 
         const siguiente = candidatos[0];
         const nuevoId = `RPT-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
-        const nuevaOferta = new Reparto({
+        const nuevaOferta = new Reparto(
+        {
             id_reparto: nuevoId,
             id_pedido: idPedido,
             id_repartidor: siguiente.id_repartidor,
@@ -132,4 +156,6 @@ class RepartoServicio
     }
 }
 
-module.exports = { RepartoServicio };
+module.exports = {
+    RepartoServicio
+};

@@ -1,4 +1,5 @@
-const EstadoReparto = Object.freeze({
+const EstadoReparto = Object.freeze(
+{
     OFERTADO: 'OFERTADO',
     ACEPTADO: 'ACEPTADO',
     RECHAZADO: 'RECHAZADO',
@@ -10,7 +11,8 @@ const MARGEN_ACEPTACION_MS = 60 * 1000;
 
 class Reparto
 {
-    constructor({
+    constructor(
+    {
         id_reparto,
         id_pedido,
         id_repartidor,
@@ -52,4 +54,8 @@ class Reparto
     }
 }
 
-module.exports = { Reparto, EstadoReparto, MARGEN_ACEPTACION_MS };
+module.exports = {
+    Reparto,
+    EstadoReparto,
+    MARGEN_ACEPTACION_MS
+};

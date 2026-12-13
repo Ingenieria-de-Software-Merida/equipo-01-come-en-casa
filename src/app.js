@@ -1,15 +1,45 @@
 const express = require('express');
-const { BusinessRuleError } = require('./domain/BusinessRuleError');
-const { InMemoryRepository } = require('./repositories/InMemoryRepository');
-const { RepartoRepositorio } = require('./repositories/RepartoRepositorio');
-const { RepartidorRepositorio } = require('./repositories/RepartidorRepositorio');
-const { systemClock } = require('./clock');
-const { RepartoServicio } = require('./services/RepartoServicio');
-const { createRepartoRoutes } = require('./http/repartoRoutes');
+const
+{
+    BusinessRuleError
+} = require('./domain/BusinessRuleError');
+const
+{
+    InMemoryRepository
+} = require('./repositories/InMemoryRepository');
+const
+{
+    RepartoRepositorio
+} = require('./repositories/RepartoRepositorio');
+const
+{
+    RepartidorRepositorio
+} = require('./repositories/RepartidorRepositorio');
+const
+{
+    systemClock
+} = require('./clock');
+const
+{
+    RepartoServicio
+} = require('./services/RepartoServicio');
+const
+{
+    createRepartoRoutes
+} = require('./http/repartoRoutes');
 // Tutorial HU-12: estas tres líneas se borran antes de la v1.0.0.
-const { GeneralBookingPolicy } = require('./services/GeneralBookingPolicy');
-const { RoomBookingService } = require('./services/RoomBookingService');
-const { createRoomBookingRoutes } = require('./http/roomBookingRoutes');
+const
+{
+    GeneralBookingPolicy
+} = require('./services/GeneralBookingPolicy');
+const
+{
+    RoomBookingService
+} = require('./services/RoomBookingService');
+const
+{
+    createRoomBookingRoutes
+} = require('./http/roomBookingRoutes');
 
 /**
  * Crea la aplicación Express sin ponerla en marcha.
@@ -42,16 +72,21 @@ function createApp(dependencies = {})
     // Rutas de cada historia (capa http): se crea su servicio con sus dependencias y se
     // montan sus rutas.
     // Tutorial HU-12 · Reservar sala: este bloque se borra antes de la v1.0.0.
-    const roomBookingService = new RoomBookingService({
+    const roomBookingService = new RoomBookingService(
+    {
         rooms: deps.rooms,
         bookings: deps.bookings,
         notices: deps.notices,
-        policy: new GeneralBookingPolicy({ clock: deps.clock }),
+        policy: new GeneralBookingPolicy(
+        {
+            clock: deps.clock
+        }),
     });
 
     app.use('/room-bookings', createRoomBookingRoutes(roomBookingService));
 
-    const repartoServicio = new RepartoServicio({
+    const repartoServicio = new RepartoServicio(
+    {
         repartos: deps.repartos,
         repartidores: deps.repartidores,
         pedidos: deps.pedidos,
@@ -60,34 +95,50 @@ function createApp(dependencies = {})
 
     app.use('/deliveries', createRepartoRoutes(repartoServicio));
 
-    if(typeof dependencies.registerRoutes === 'function')
+    if (typeof dependencies.registerRoutes === 'function')
     {
         dependencies.registerRoutes(app, deps);
     }
 
-    app.use((req, res) => {
-        res.status(404).json({ reason: `No existe ${req.method} ${req.path}` });
+    app.use((req, res) =>
+    {
+        res.status(404).json(
+        {
+            reason: `No existe ${req.method} ${req.path}`
+        });
     });
 
     // Convierte los errores en respuestas: un BusinessRuleError lleva su código y su motivo.
     // eslint-disable-next-line no-unused-vars
-    app.use((error, req, res, next) => {
-        if(error instanceof BusinessRuleError)
+    app.use((error, req, res, next) =>
+    {
+        if (error instanceof BusinessRuleError)
         {
-            res.status(error.status || 400).json({ reason: error.message });
+            res.status(error.status || 400).json(
+            {
+                reason: error.message
+            });
         }
-        else if(error.type === 'entity.parse.failed')
+        else if (error.type === 'entity.parse.failed')
         {
-            res.status(400).json({ reason: 'El cuerpo de la petición no es JSON válido' });
+            res.status(400).json(
+            {
+                reason: 'El cuerpo de la petición no es JSON válido'
+            });
         }
         else
         {
             console.error(error);
-            res.status(500).json({ reason: 'Error interno del servidor' });
+            res.status(500).json(
+            {
+                reason: 'Error interno del servidor'
+            });
         }
     });
 
     return app;
 }
 
-module.exports = { createApp };
+module.exports = {
+    createApp
+};

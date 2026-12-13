@@ -13,10 +13,12 @@ class InMemoryNotificaciones
             tipo,
             mensaje,
         };
-        
+
         this.enviadas.push(aviso);
         return aviso;
     }
 }
 
-module.exports = { InMemoryNotificaciones };
+module.exports = {
+    InMemoryNotificaciones
+};

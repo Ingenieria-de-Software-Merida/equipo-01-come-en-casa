@@ -1,12 +1,19 @@
-const { InMemoryRepository } = require('./InMemoryRepository');
-const { Reparto, EstadoReparto } = require('../domain/Reparto');
+const
+{
+    InMemoryRepository
+} = require('./InMemoryRepository');
+const
+{
+    Reparto,
+    EstadoReparto
+} = require('../domain/Reparto');
 
 class RepartoRepositorio extends InMemoryRepository
 {
     save(reparto)
     {
         const entidad = reparto instanceof Reparto ? reparto : new Reparto(reparto);
-        if(entidad.id === undefined && entidad.id_reparto !== undefined)
+        if (entidad.id === undefined && entidad.id_reparto !== undefined)
         {
             entidad.id = entidad.id_reparto;
         }
@@ -28,10 +35,12 @@ class RepartoRepositorio extends InMemoryRepository
         return (
             this.findAll(
                 (reparto) =>
-                    reparto.id_pedido === idPedido && reparto.estado === EstadoReparto.OFERTADO,
+                reparto.id_pedido === idPedido && reparto.estado === EstadoReparto.OFERTADO,
             )[0] || null
         );
     }
 }
 
-module.exports = { RepartoRepositorio };
+module.exports = {
+    RepartoRepositorio
+};
