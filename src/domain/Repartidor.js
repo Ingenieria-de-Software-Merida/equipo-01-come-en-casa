@@ -1,3 +1,5 @@
+const LIMITE_RECHAZOS_CONSECUTIVOS = 5;
+
 class Repartidor
 {
     constructor({
@@ -21,21 +23,30 @@ class Repartidor
         this.saldo_efectivo_pendiente = saldo_efectivo_pendiente;
     }
 
-    registrarRechazo()
-    {
-        this.rechazos_consecutivos += 1;
-        return this.rechazos_consecutivos;
-    }
-
-    reiniciarRechazos()
+    registrarAceptacion()
     {
         this.rechazos_consecutivos = 0;
     }
 
-    tienePenalizacionPorRechazos(umbral = 5)
+    reiniciarRechazos()
+    {
+        this.registrarAceptacion();
+    }
+
+    registrarRechazo()
+    {
+        this.rechazos_consecutivos += 1;
+        if(this.tienePenalizacionPorRechazos())
+        {
+            this.prioridad = Math.max(1, this.prioridad - 1);
+        }
+        return this.rechazos_consecutivos;
+    }
+
+    tienePenalizacionPorRechazos(umbral = LIMITE_RECHAZOS_CONSECUTIVOS)
     {
         return this.rechazos_consecutivos >= umbral;
     }
 }
 
-module.exports = { Repartidor };
+module.exports = { Repartidor, LIMITE_RECHAZOS_CONSECUTIVOS };
