@@ -3,7 +3,13 @@ const
     EstadoPedido
 } = require('./estados');
 
+const
+{
+    BusinessRuleError
+} = require('./BusinessRuleError');
+
 const GASTOS_ENVIO_BASE = 2.99;
+const MARGEN_RESPUESTA_RESTAURANTE_MS = 5 * 60 * 1000;
 
 class Pedido
 {
@@ -50,9 +56,38 @@ class Pedido
             0,
         );
     }
+
+    estaExpiradoParaRestaurante(ahora, margenMs = MARGEN_RESPUESTA_RESTAURANTE_MS)
+    {
+        if(!this.creado_en)
+        {
+            return false;
+        }
+        const transcurridoMs = new Date(ahora).getTime() - new Date(this.creado_en).getTime();
+        return transcurridoMs > margenMs;
+    }
+
+    aceptar()
+    {
+        if(this.estado !== EstadoPedido.PENDIENTE_ACEPTACION)
+        {
+            throw new BusinessRuleError(409, 'El pedido ya no está pendiente de aceptación');
+        }
+        this.estado = 'ACEPTADO';
+    }
+
+    cancelar()
+    {
+        if(this.estado !== EstadoPedido.PENDIENTE_ACEPTACION)
+        {
+            throw new BusinessRuleError(409, 'El pedido ya no está pendiente de aceptación');
+        }
+        this.estado = EstadoPedido.CANCELADO;
+    }
 }
 
-module.exports = {
+module.exports = { 
     Pedido,
-    GASTOS_ENVIO_BASE
+    GASTOS_ENVIO_BASE,
+    MARGEN_RESPUESTA_RESTAURANTE_MS
 };
