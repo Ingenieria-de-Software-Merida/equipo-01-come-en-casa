@@ -1,3 +1,6 @@
+const { ValoracionRepositorio } = require('./repositories/ValoracionRepositorio');
+const { ValoracionServicio } = require('./services/ValoracionServicio');
+const { createValoracionRoutes } = require('./http/valoracionRoutes');
 const
 {
     RestauranteRepositorio
@@ -102,7 +105,7 @@ function createApp(dependencies = {})
         repartos: dependencies.repartos || new RepartoRepositorio(),
         pasarelaPago: dependencies.pasarelaPago || new InMemoryPasarelaPago(),
         notificaciones: dependencies.notificaciones || new InMemoryNotificaciones(),
-        valoraciones: dependencies.valoraciones || new InMemoryRepository(),
+        valoraciones: dependencies.valoraciones || new ValoracionRepositorio(),
         clock: dependencies.clock || systemClock,
     };
     app.locals.dependencies = deps;
@@ -153,6 +156,15 @@ function createApp(dependencies = {})
     });
 
     app.use('/restaurants', createRestauranteRoutes(restauranteServicio));
+
+    const valoracionServicio = new ValoracionServicio({
+        valoraciones: deps.valoraciones,
+        pedidos: deps.pedidos,
+        repartidores: deps.repartidores,
+        clock: deps.clock,
+    });
+
+    app.use('/ratings', createValoracionRoutes(valoracionServicio));
 
     if (typeof dependencies.registerRoutes === 'function')
     {
