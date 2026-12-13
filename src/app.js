@@ -1,3 +1,9 @@
+const { PedidoRepositorio } = require('./repositories/PedidoRepositorio');
+const { PromocionRepositorio } = require('./repositories/PromocionRepositorio');
+const { InMemoryPasarelaPago } = require('./services/InMemoryPasarelaPago');
+const { InMemoryNotificaciones } = require('./services/InMemoryNotificaciones');
+const { PedidoServicio } = require('./services/PedidoServicio');
+const { createPedidoRoutes } = require('./http/pedidoRoutes');
 const express = require('express');
 const
 {
@@ -60,10 +66,12 @@ function createApp(dependencies = {})
         clientes: dependencies.clientes || new InMemoryRepository(),
         restaurantes: dependencies.restaurantes || new InMemoryRepository(),
         platos: dependencies.platos || new InMemoryRepository(),
-        promociones: dependencies.promociones || new InMemoryRepository(),
+        promociones: dependencies.promociones || new PromocionRepositorio(),
         repartidores: dependencies.repartidores || new RepartidorRepositorio(),
-        pedidos: dependencies.pedidos || new InMemoryRepository(),
+        pedidos: dependencies.pedidos || new PedidoRepositorio(),
         repartos: dependencies.repartos || new RepartoRepositorio(),
+        pasarelaPago: dependencies.pasarelaPago || new InMemoryPasarelaPago(),
+        notificaciones: dependencies.notificaciones || new InMemoryNotificaciones(),
         valoraciones: dependencies.valoraciones || new InMemoryRepository(),
         clock: dependencies.clock || systemClock,
     };
@@ -94,6 +102,18 @@ function createApp(dependencies = {})
     });
 
     app.use('/deliveries', createRepartoRoutes(repartoServicio));
+
+    const pedidoServicio = new PedidoServicio({
+        pedidos: deps.pedidos,
+        restaurantes: deps.restaurantes,
+        platos: deps.platos,
+        promociones: deps.promociones,
+        pasarelaPago: deps.pasarelaPago,
+        notificaciones: deps.notificaciones,
+        clock: deps.clock,
+    });
+
+    app.use('/orders', createPedidoRoutes(pedidoServicio));
 
     if (typeof dependencies.registerRoutes === 'function')
     {
