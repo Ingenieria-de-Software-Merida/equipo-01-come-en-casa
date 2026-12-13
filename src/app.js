@@ -1,7 +1,11 @@
 const express = require('express');
 const { BusinessRuleError } = require('./domain/BusinessRuleError');
 const { InMemoryRepository } = require('./repositories/InMemoryRepository');
+const { RepartoRepositorio } = require('./repositories/RepartoRepositorio');
+const { RepartidorRepositorio } = require('./repositories/RepartidorRepositorio');
 const { systemClock } = require('./clock');
+const { RepartoServicio } = require('./services/RepartoServicio');
+const { createRepartoRoutes } = require('./http/repartoRoutes');
 // Tutorial HU-12: estas tres líneas se borran antes de la v1.0.0.
 const { GeneralBookingPolicy } = require('./services/GeneralBookingPolicy');
 const { RoomBookingService } = require('./services/RoomBookingService');
@@ -27,9 +31,9 @@ function createApp(dependencies = {})
         restaurantes: dependencies.restaurantes || new InMemoryRepository(),
         platos: dependencies.platos || new InMemoryRepository(),
         promociones: dependencies.promociones || new InMemoryRepository(),
-        repartidores: dependencies.repartidores || new InMemoryRepository(),
+        repartidores: dependencies.repartidores || new RepartidorRepositorio(),
         pedidos: dependencies.pedidos || new InMemoryRepository(),
-        repartos: dependencies.repartos || new InMemoryRepository(),
+        repartos: dependencies.repartos || new RepartoRepositorio(),
         valoraciones: dependencies.valoraciones || new InMemoryRepository(),
         clock: dependencies.clock || systemClock,
     };
@@ -46,6 +50,15 @@ function createApp(dependencies = {})
     });
 
     app.use('/room-bookings', createRoomBookingRoutes(roomBookingService));
+
+    const repartoServicio = new RepartoServicio({
+        repartos: deps.repartos,
+        repartidores: deps.repartidores,
+        pedidos: deps.pedidos,
+        clock: deps.clock,
+    });
+
+    app.use('/deliveries', createRepartoRoutes(repartoServicio));
 
     if(typeof dependencies.registerRoutes === 'function')
     {
