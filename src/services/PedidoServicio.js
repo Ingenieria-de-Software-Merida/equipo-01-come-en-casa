@@ -68,7 +68,7 @@ class PedidoServicio
         }
 
         const ahora = this.clock.now();
-        if(typeof restaurante.estaPausado === 'function' && restaurante.estaPausado(ahora))
+        if (typeof restaurante.estaPausado === 'function' && restaurante.estaPausado(ahora))
         {
             throw new BusinessRuleError(
                 409,

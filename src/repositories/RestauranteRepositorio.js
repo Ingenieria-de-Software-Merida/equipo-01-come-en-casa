@@ -1,12 +1,18 @@
-const { InMemoryRepository } = require('./InMemoryRepository');
-const { Restaurante } = require('../domain/Restaurante');
+const
+{
+    InMemoryRepository
+} = require('./InMemoryRepository');
+const
+{
+    Restaurante
+} = require('../domain/Restaurante');
 
 class RestauranteRepositorio extends InMemoryRepository
 {
     save(restaurante)
     {
         const entidad = restaurante instanceof Restaurante ? restaurante : new Restaurante(restaurante);
-        if(entidad.id === undefined && entidad.id_restaurante !== undefined)
+        if (entidad.id === undefined && entidad.id_restaurante !== undefined)
         {
             entidad.id = entidad.id_restaurante;
         }
@@ -14,4 +20,6 @@ class RestauranteRepositorio extends InMemoryRepository
     }
 }
 
-module.exports = { RestauranteRepositorio };
+module.exports = {
+    RestauranteRepositorio
+};

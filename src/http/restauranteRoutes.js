@@ -12,7 +12,11 @@ function createRestauranteRoutes(service)
 
     routes.post('/:id/pause', (req, res) =>
     {
-        const { duracionMinutos } = req.body || {};
+        const
+        {
+            duracionMinutos
+        } = req.body ||
+        {};
         const resultado = service.pausarRecepcion(req.params.id, duracionMinutos);
         res.status(200).json(resultado);
     });
@@ -20,4 +24,6 @@ function createRestauranteRoutes(service)
     return routes;
 }
 
-module.exports = { createRestauranteRoutes };
+module.exports = {
+    createRestauranteRoutes
+};

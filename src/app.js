@@ -1,6 +1,15 @@
-const { RestauranteRepositorio } = require('./repositories/RestauranteRepositorio');
-const { RestauranteServicio } = require('./services/RestauranteServicio');
-const { createRestauranteRoutes } = require('./http/restauranteRoutes');
+const
+{
+    RestauranteRepositorio
+} = require('./repositories/RestauranteRepositorio');
+const
+{
+    RestauranteServicio
+} = require('./services/RestauranteServicio');
+const
+{
+    createRestauranteRoutes
+} = require('./http/restauranteRoutes');
 const
 {
     PedidoRepositorio
@@ -137,7 +146,8 @@ function createApp(dependencies = {})
 
     app.use('/orders', createPedidoRoutes(pedidoServicio));
 
-    const restauranteServicio = new RestauranteServicio({
+    const restauranteServicio = new RestauranteServicio(
+    {
         restaurantes: deps.restaurantes,
         clock: deps.clock,
     });
