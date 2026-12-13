@@ -1,3 +1,6 @@
+const { RestauranteRepositorio } = require('./repositories/RestauranteRepositorio');
+const { RestauranteServicio } = require('./services/RestauranteServicio');
+const { createRestauranteRoutes } = require('./http/restauranteRoutes');
 const
 {
     PedidoRepositorio
@@ -82,7 +85,7 @@ function createApp(dependencies = {})
     const deps = {
         ...dependencies,
         clientes: dependencies.clientes || new InMemoryRepository(),
-        restaurantes: dependencies.restaurantes || new InMemoryRepository(),
+        restaurantes: dependencies.restaurantes || new RestauranteRepositorio(),
         platos: dependencies.platos || new InMemoryRepository(),
         promociones: dependencies.promociones || new PromocionRepositorio(),
         repartidores: dependencies.repartidores || new RepartidorRepositorio(),
@@ -133,6 +136,13 @@ function createApp(dependencies = {})
     });
 
     app.use('/orders', createPedidoRoutes(pedidoServicio));
+
+    const restauranteServicio = new RestauranteServicio({
+        restaurantes: deps.restaurantes,
+        clock: deps.clock,
+    });
+
+    app.use('/restaurants', createRestauranteRoutes(restauranteServicio));
 
     if (typeof dependencies.registerRoutes === 'function')
     {
