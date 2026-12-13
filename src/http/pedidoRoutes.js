@@ -18,7 +18,13 @@ function createPedidoRoutes(service)
 
     routes.patch('/:id/response', (req, res) =>
     {
-        const { id_restaurante, aceptado, motivo } = req.body || {};
+        const
+        {
+            id_restaurante,
+            aceptado,
+            motivo
+        } = req.body ||
+        {};
         const pedido = service.responderPedido(req.params.id, id_restaurante, aceptado, motivo);
         res.status(200).json(pedido);
     });

@@ -1,13 +1,22 @@
-const { InMemoryRepository } = require('./InMemoryRepository');
-const { Pedido } = require('../domain/Pedido');
-const { BusinessRuleError } = require('../domain/BusinessRuleError');
+const
+{
+    InMemoryRepository
+} = require('./InMemoryRepository');
+const
+{
+    Pedido
+} = require('../domain/Pedido');
+const
+{
+    BusinessRuleError
+} = require('../domain/BusinessRuleError');
 
 class PedidoRepositorio extends InMemoryRepository
 {
     save(pedido)
     {
         const entidad = pedido instanceof Pedido ? pedido : new Pedido(pedido);
-        if(entidad.id === undefined && entidad.id_pedido !== undefined)
+        if (entidad.id === undefined && entidad.id_pedido !== undefined)
         {
             entidad.id = entidad.id_pedido;
         }
@@ -27,7 +36,7 @@ class PedidoRepositorio extends InMemoryRepository
     actualizarEstado(pedidoId, estado)
     {
         const pedido = this.findById(pedidoId);
-        if(!pedido)
+        if (!pedido)
         {
             throw new BusinessRuleError(404, 'Pedido no encontrado');
         }

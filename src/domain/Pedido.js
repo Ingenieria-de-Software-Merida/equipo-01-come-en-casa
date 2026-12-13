@@ -59,7 +59,7 @@ class Pedido
 
     estaExpiradoParaRestaurante(ahora, margenMs = MARGEN_RESPUESTA_RESTAURANTE_MS)
     {
-        if(!this.creado_en)
+        if (!this.creado_en)
         {
             return false;
         }
@@ -69,7 +69,7 @@ class Pedido
 
     aceptar()
     {
-        if(this.estado !== EstadoPedido.PENDIENTE_ACEPTACION)
+        if (this.estado !== EstadoPedido.PENDIENTE_ACEPTACION)
         {
             throw new BusinessRuleError(409, 'El pedido ya no está pendiente de aceptación');
         }
@@ -78,7 +78,7 @@ class Pedido
 
     cancelar()
     {
-        if(this.estado !== EstadoPedido.PENDIENTE_ACEPTACION)
+        if (this.estado !== EstadoPedido.PENDIENTE_ACEPTACION)
         {
             throw new BusinessRuleError(409, 'El pedido ya no está pendiente de aceptación');
         }
@@ -86,7 +86,7 @@ class Pedido
     }
 }
 
-module.exports = { 
+module.exports = {
     Pedido,
     GASTOS_ENVIO_BASE,
     MARGEN_RESPUESTA_RESTAURANTE_MS

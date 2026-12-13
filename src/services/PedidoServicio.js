@@ -79,9 +79,7 @@ class PedidoServicio
 
         const listaPromos = Array.isArray(codigos_promo) ?
             codigos_promo.filter(Boolean) :
-            codigo_promo ?
-            [codigo_promo] :
-            [];
+            codigo_promo ? [codigo_promo] : [];
 
         if (listaPromos.length > 1 || (esPrimerPedido && listaPromos.length >= 1))
         {
@@ -211,35 +209,35 @@ class PedidoServicio
 
     responderPedido(pedidoId, restauranteId, aceptado, motivo = null)
     {
-        if(!pedidoId || !restauranteId || typeof aceptado !== 'boolean')
+        if (!pedidoId || !restauranteId || typeof aceptado !== 'boolean')
         {
             throw new BusinessRuleError(400, 'Faltan datos obligatorios para responder al pedido');
         }
 
         const pedido = this.pedidos.findById(pedidoId);
-        if(!pedido)
+        if (!pedido)
         {
             throw new BusinessRuleError(404, 'Pedido no encontrado');
         }
 
-        if(pedido.id_restaurante !== restauranteId)
+        if (pedido.id_restaurante !== restauranteId)
         {
             throw new BusinessRuleError(409, 'El pedido no pertenece al restaurante indicado');
         }
 
         const ahora = this.clock.now();
 
-        if(pedido.estaExpiradoParaRestaurante(ahora))
+        if (pedido.estaExpiradoParaRestaurante(ahora))
         {
             pedido.cancelar();
             this.pedidos.save(pedido);
 
-            if(pedido.metodo_pago !== MetodoPago.EFECTIVO && this.pasarelaPago)
+            if (pedido.metodo_pago !== MetodoPago.EFECTIVO && this.pasarelaPago)
             {
                 this.pasarelaPago.reembolsar(pedido.id_pedido, pedido.importe_total);
             }
 
-            if(this.notificaciones)
+            if (this.notificaciones)
             {
                 this.notificaciones.notificar(
                     pedido.id_cliente,
@@ -254,17 +252,17 @@ class PedidoServicio
             );
         }
 
-        if(!aceptado)
+        if (!aceptado)
         {
             pedido.cancelar();
             this.pedidos.save(pedido);
 
-            if(pedido.metodo_pago !== MetodoPago.EFECTIVO && this.pasarelaPago)
+            if (pedido.metodo_pago !== MetodoPago.EFECTIVO && this.pasarelaPago)
             {
                 this.pasarelaPago.reembolsar(pedido.id_pedido, pedido.importe_total);
             }
 
-            if(this.notificaciones)
+            if (this.notificaciones)
             {
                 this.notificaciones.notificar(
                     pedido.id_cliente,
@@ -279,7 +277,7 @@ class PedidoServicio
         pedido.aceptar();
         this.pedidos.save(pedido);
 
-        if(this.notificaciones)
+        if (this.notificaciones)
         {
             this.notificaciones.notificar(
                 pedido.id_cliente,
