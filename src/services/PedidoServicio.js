@@ -208,6 +208,88 @@ class PedidoServicio
             maxTcocina
         };
     }
+
+    responderPedido(pedidoId, restauranteId, aceptado, motivo = null)
+    {
+        if(!pedidoId || !restauranteId || typeof aceptado !== 'boolean')
+        {
+            throw new BusinessRuleError(400, 'Faltan datos obligatorios para responder al pedido');
+        }
+
+        const pedido = this.pedidos.findById(pedidoId);
+        if(!pedido)
+        {
+            throw new BusinessRuleError(404, 'Pedido no encontrado');
+        }
+
+        if(pedido.id_restaurante !== restauranteId)
+        {
+            throw new BusinessRuleError(409, 'El pedido no pertenece al restaurante indicado');
+        }
+
+        const ahora = this.clock.now();
+
+        if(pedido.estaExpiradoParaRestaurante(ahora))
+        {
+            pedido.cancelar();
+            this.pedidos.save(pedido);
+
+            if(pedido.metodo_pago !== MetodoPago.EFECTIVO && this.pasarelaPago)
+            {
+                this.pasarelaPago.reembolsar(pedido.id_pedido, pedido.importe_total);
+            }
+
+            if(this.notificaciones)
+            {
+                this.notificaciones.notificar(
+                    pedido.id_cliente,
+                    'PEDIDO_CANCELADO',
+                    'Pedido cancelado automáticamente por expiración del plazo de 5 minutos',
+                );
+            }
+
+            throw new BusinessRuleError(
+                409,
+                'El plazo de 5 minutos para aceptar el pedido ha expirado',
+            );
+        }
+
+        if(!aceptado)
+        {
+            pedido.cancelar();
+            this.pedidos.save(pedido);
+
+            if(pedido.metodo_pago !== MetodoPago.EFECTIVO && this.pasarelaPago)
+            {
+                this.pasarelaPago.reembolsar(pedido.id_pedido, pedido.importe_total);
+            }
+
+            if(this.notificaciones)
+            {
+                this.notificaciones.notificar(
+                    pedido.id_cliente,
+                    'PEDIDO_CANCELADO',
+                    motivo || 'El restaurante ha rechazado el pedido',
+                );
+            }
+
+            return pedido;
+        }
+
+        pedido.aceptar();
+        this.pedidos.save(pedido);
+
+        if(this.notificaciones)
+        {
+            this.notificaciones.notificar(
+                pedido.id_cliente,
+                'PEDIDO_ACEPTADO',
+                'Tu pedido ha sido aceptado por el restaurante',
+            );
+        }
+
+        return pedido;
+    }
 }
 
 module.exports = {
