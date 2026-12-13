@@ -1,10 +1,269 @@
 {
   "rooms": [
-    { "id": 1, "capacity": 4 },
-    { "id": 3, "capacity": 6 }
+    {
+      "id": 1,
+      "capacity": 4
+    },
+    {
+      "id": 3,
+      "capacity": 6
+    }
   ],
   "bookings": [
-    { "id": 1, "room": 1, "user": "g2", "start": "2026-12-08T10:00:00", "end": "2026-12-08T11:00:00", "people": 4, "status": "PENDING_ARRIVAL" },
-    { "id": 2, "room": 3, "user": "g2", "start": "2026-12-09T10:00:00", "end": "2026-12-09T11:00:00", "people": 5, "status": "PENDING_ARRIVAL" }
+    {
+      "id": 1,
+      "room": 1,
+      "user": "g2",
+      "start": "2026-12-08T10:00:00",
+      "end": "2026-12-08T11:00:00",
+      "people": 4,
+      "status": "PENDING_ARRIVAL"
+    },
+    {
+      "id": 2,
+      "room": 3,
+      "user": "g2",
+      "start": "2026-12-09T10:00:00",
+      "end": "2026-12-09T11:00:00",
+      "people": 5,
+      "status": "PENDING_ARRIVAL"
+    }
+  ],
+  "clientes": [
+    {
+      "id_usuario": "CLI-01",
+      "nombre": "Laura Gómez",
+      "correo": "laura@ejemplo.es",
+      "telefono": "600111222",
+      "primer_pedido_usado": false,
+      "direccion_principal": "Av. de Extremadura 14, Mérida",
+      "alergenos": [
+        "gluten"
+      ]
+    },
+    {
+      "id_usuario": "CLI-02",
+      "nombre": "Carlos Ruiz",
+      "correo": "carlos@ejemplo.es",
+      "telefono": "600333444",
+      "primer_pedido_usado": true,
+      "direccion_principal": "Calle Santa Eulalia 22, Mérida",
+      "alergenos": []
+    }
+  ],
+  "restaurantes": [
+    {
+      "id_restaurante": "RES-01",
+      "id_usuario": "USR-RES-01",
+      "nombre": "La Taberna Emeritense",
+      "cif": "B06123456",
+      "radio_km": 5,
+      "pedido_minimo": 10,
+      "horario_apertura": "12:00",
+      "horario_cierre": "23:59",
+      "margen_cierre_min": 15,
+      "pausa_hasta": null,
+      "abierto": true,
+      "estado_aprobacion": "APROBADO"
+    },
+    {
+      "id_restaurante": "RES-02",
+      "id_usuario": "USR-RES-02",
+      "nombre": "Asador Romano",
+      "cif": "B06654321",
+      "radio_km": 4,
+      "pedido_minimo": 15,
+      "horario_apertura": "12:00",
+      "horario_cierre": "13:00",
+      "margen_cierre_min": 15,
+      "pausa_hasta": null,
+      "abierto": true,
+      "estado_aprobacion": "APROBADO"
+    },
+    {
+      "id_restaurante": "RES-03",
+      "id_usuario": "USR-RES-03",
+      "nombre": "Pizzería Augusta",
+      "cif": "B06987654",
+      "radio_km": 6,
+      "pedido_minimo": 12,
+      "horario_apertura": "12:00",
+      "horario_cierre": "23:59",
+      "margen_cierre_min": 15,
+      "pausa_hasta": "2099-12-31T23:59:59.000Z",
+      "abierto": true,
+      "estado_aprobacion": "APROBADO"
+    }
+  ],
+  "platos": [
+    {
+      "id_plato": "PLA-01",
+      "id_restaurante": "RES-01",
+      "nombre": "Solomillo ibérico al whisky",
+      "precio": 18.5,
+      "tiempo_prep_min": 20,
+      "disponible": true,
+      "alergenos": []
+    },
+    {
+      "id_plato": "PLA-02",
+      "id_restaurante": "RES-01",
+      "nombre": "Croquetas caseras de jamón",
+      "precio": 9.5,
+      "tiempo_prep_min": 12,
+      "disponible": true,
+      "alergenos": [
+        "gluten",
+        "lacteos"
+      ]
+    },
+    {
+      "id_plato": "PLA-03",
+      "id_restaurante": "RES-02",
+      "nombre": "Parrillada especial para dos",
+      "precio": 42,
+      "tiempo_prep_min": 25,
+      "disponible": true,
+      "alergenos": []
+    }
+  ],
+  "promociones": [
+    {
+      "id": "PROMO-01",
+      "codigo": "BIENVENIDA10",
+      "descuento": 3,
+      "activa": true
+    }
+  ],
+  "repartidores": [
+    {
+      "id_repartidor": "REP-01",
+      "id_usuario": "USR-REP-01",
+      "nombre": "Marta Sánchez",
+      "vehiculo": "MOTO",
+      "disponible": true,
+      "prioridad": 2,
+      "rechazos_consecutivos": 0,
+      "saldo_efectivo_pendiente": 15
+    },
+    {
+      "id_repartidor": "REP-02",
+      "id_usuario": "USR-REP-02",
+      "nombre": "Diego Martín",
+      "vehiculo": "BICICLETA",
+      "disponible": true,
+      "prioridad": 2,
+      "rechazos_consecutivos": 5,
+      "saldo_efectivo_pendiente": 0
+    }
+  ],
+  "pedidos": [
+    {
+      "id_pedido": "PED-01",
+      "id_cliente": "CLI-01",
+      "id_restaurante": "RES-01",
+      "id_repartidor": null,
+      "estado": "PENDIENTE_ACEPTACION",
+      "importe_total": 28,
+      "metodo_pago": "TARJETA",
+      "codigo_promo": null,
+      "pin_entrega": "4821",
+      "distancia_km": 2,
+      "creado_en": "2026-12-12T19:25:00.000Z"
+    },
+    {
+      "id_pedido": "PED-02",
+      "id_cliente": "CLI-02",
+      "id_restaurante": "RES-01",
+      "id_repartidor": null,
+      "estado": "PENDIENTE_ACEPTACION",
+      "importe_total": 22,
+      "metodo_pago": "BIZUM",
+      "codigo_promo": null,
+      "pin_entrega": "7390",
+      "distancia_km": 1.5,
+      "creado_en": "2026-12-12T10:00:00.000Z"
+    },
+    {
+      "id_pedido": "PED-03",
+      "id_cliente": "CLI-01",
+      "id_restaurante": "RES-01",
+      "id_repartidor": null,
+      "estado": "EN_PREPARACION",
+      "importe_total": 18.5,
+      "metodo_pago": "EFECTIVO",
+      "codigo_promo": null,
+      "pin_entrega": "1594",
+      "distancia_km": 3,
+      "creado_en": "2026-12-12T19:15:00.000Z"
+    },
+    {
+      "id_pedido": "PED-04",
+      "id_cliente": "CLI-02",
+      "id_restaurante": "RES-01",
+      "id_repartidor": null,
+      "estado": "EN_PREPARACION",
+      "importe_total": 28,
+      "metodo_pago": "TARJETA",
+      "codigo_promo": null,
+      "pin_entrega": "6042",
+      "distancia_km": 2.5,
+      "creado_en": "2026-12-12T18:00:00.000Z"
+    },
+    {
+      "id_pedido": "PED-05",
+      "id_cliente": "CLI-01",
+      "id_restaurante": "RES-01",
+      "id_repartidor": "REP-01",
+      "estado": "ENTREGADO",
+      "importe_total": 28,
+      "metodo_pago": "TARJETA",
+      "codigo_promo": null,
+      "pin_entrega": "3187",
+      "distancia_km": 2,
+      "creado_en": "2026-12-12T18:10:00.000Z",
+      "entregado_en": "2026-12-12T18:45:00.000Z"
+    },
+    {
+      "id_pedido": "PED-06",
+      "id_cliente": "CLI-02",
+      "id_restaurante": "RES-01",
+      "id_repartidor": "REP-01",
+      "estado": "ENTREGADO",
+      "importe_total": 18.5,
+      "metodo_pago": "EFECTIVO",
+      "codigo_promo": null,
+      "pin_entrega": "9512",
+      "distancia_km": 1.8,
+      "creado_en": "2026-12-10T12:00:00.000Z",
+      "entregado_en": "2026-12-10T12:35:00.000Z"
+    }
+  ],
+  "repartos": [
+    {
+      "id_reparto": "RPT-01",
+      "id_pedido": "PED-03",
+      "id_repartidor": "REP-01",
+      "estado": "OFERTADO",
+      "ofrecido_en": "2026-12-12T19:26:45.000Z"
+    },
+    {
+      "id_reparto": "RPT-02",
+      "id_pedido": "PED-04",
+      "id_repartidor": "REP-02",
+      "estado": "OFERTADO",
+      "ofrecido_en": "2026-12-12T18:00:00.000Z"
+    }
+  ],
+  "valoraciones": [
+    {
+      "id_valoracion": "VAL-01",
+      "id_pedido": "PED-06",
+      "puntuacion_restaurante": 4,
+      "puntuacion_repartidor": 5,
+      "propina": 2,
+      "comentario": "Todo perfecto",
+      "fecha_creacion": "2026-12-10T12:40:00.000Z"
+    }
   ]
 }
