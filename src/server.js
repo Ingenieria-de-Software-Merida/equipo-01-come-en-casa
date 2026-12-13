@@ -11,15 +11,6 @@ const
 {
     InMemoryRepository
 } = require('./repositories/InMemoryRepository');
-// Tutorial HU-12: estas dos líneas se borran antes de la v1.0.0.
-const
-{
-    RoomBookingRepository
-} = require('./repositories/RoomBookingRepository');
-const
-{
-    InMemoryNoticeService
-} = require('./services/InMemoryNoticeService');
 
 const PORT = process.env.PORT || 3000;
 
@@ -27,10 +18,6 @@ const PORT = process.env.PORT || 3000;
 // y las implementaciones falsas de los servicios externos.
 const app = createApp(
 {
-    // Tutorial HU-12: rooms, bookings y notices se borran antes de la v1.0.0.
-    rooms: new InMemoryRepository(data.rooms),
-    bookings: new RoomBookingRepository(data.bookings),
-    notices: new InMemoryNoticeService(),
     // Repositorios iniciales de Come en Casa (SDD 3.1, 5.1–5.3)
     clientes: new InMemoryRepository(data.clientes || []),
     restaurantes: new InMemoryRepository(data.restaurantes || []),

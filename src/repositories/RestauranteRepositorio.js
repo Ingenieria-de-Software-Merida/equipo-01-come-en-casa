@@ -7,8 +7,12 @@ const
     Restaurante
 } = require('../domain/Restaurante');
 
+/**
+ * Repositorio en memoria de restaurantes indexado por id_restaurante.
+ */
 class RestauranteRepositorio extends InMemoryRepository
 {
+    /** @param {Restaurante|object} restaurante @returns {Restaurante} */
     save(restaurante)
     {
         const entidad = restaurante instanceof Restaurante ? restaurante : new Restaurante(restaurante);

@@ -1,5 +1,16 @@
+/**
+ * Entidad Promocion: representa un código promocional o descuento aplicable a un pedido (RN-10, RN-11).
+ */
 class Promocion
 {
+    /**
+     * @param {object} params
+     * @param {string} params.codigo
+     * @param {number} [params.descuento_porcentaje=0]
+     * @param {number} [params.descuento_fijo=0]
+     * @param {boolean} [params.envio_gratis=false]
+     * @param {boolean} [params.activa=true]
+     */
     constructor(
     {
         codigo,
@@ -16,6 +27,7 @@ class Promocion
         this.activa = Boolean(activa);
     }
 
+    /** @param {number} subtotal @param {number} gastosEnvio @returns {number} */
     aplicar(subtotal, gastosEnvio)
     {
         const envio = this.envio_gratis ? 0 : gastosEnvio;

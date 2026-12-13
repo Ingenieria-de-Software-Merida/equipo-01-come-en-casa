@@ -8,6 +8,9 @@ const
     EstadoReparto
 } = require('../domain/Reparto');
 
+/**
+ * Servicio de aplicación para aceptar, rechazar y reasignar ofertas de reparto (HU-12).
+ */
 class RepartoServicio
 {
     /**
@@ -130,6 +133,7 @@ class RepartoServicio
         };
     }
 
+    /** @param {string} idPedido @param {Date} ahora @returns {object|null} */
     _reasignarSiguiente(idPedido, ahora)
     {
         const previos = this.repartos.findByPedido(idPedido);

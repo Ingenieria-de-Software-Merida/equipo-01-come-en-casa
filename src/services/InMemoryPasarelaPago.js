@@ -3,6 +3,9 @@ const
     BusinessRuleError
 } = require('../domain/BusinessRuleError');
 
+/**
+ * Servicio en memoria que simula la pasarela de pago (cobros y reembolsos).
+ */
 class InMemoryPasarelaPago
 {
     constructor(
@@ -15,6 +18,7 @@ class InMemoryPasarelaPago
         this.reembolsos = [];
     }
 
+    /** @param {string} pedidoId @param {number} importe @param {string} metodoPago @returns {object} */
     cobrarPedido(pedidoId, importe, metodoPago)
     {
         if (this.fallarSiguienteCobro)
@@ -35,6 +39,7 @@ class InMemoryPasarelaPago
         return transaccion;
     }
 
+    /** @param {string} pedidoId @param {number} importe @returns {object} */
     reembolsar(pedidoId, importe)
     {
         const devolucion = {

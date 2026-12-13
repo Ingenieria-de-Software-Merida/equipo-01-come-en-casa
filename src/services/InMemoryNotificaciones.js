@@ -1,3 +1,6 @@
+/**
+ * Servicio en memoria de notificaciones a clientes, restaurantes y repartidores.
+ */
 class InMemoryNotificaciones
 {
     constructor()
@@ -5,6 +8,7 @@ class InMemoryNotificaciones
         this.enviadas = [];
     }
 
+    /** @param {string} destinatarioId @param {string} tipo @param {string} mensaje @returns {object} */
     notificar(destinatarioId, tipo, mensaje)
     {
         const aviso = {

@@ -8,11 +8,34 @@ const
     BusinessRuleError
 } = require('./BusinessRuleError');
 
+/** Gastos de envío base en euros. */
 const GASTOS_ENVIO_BASE = 2.99;
+/** Plazo de 5 minutos en milisegundos para que el restaurante responda (RN-12). */
 const MARGEN_RESPUESTA_RESTAURANTE_MS = 5 * 60 * 1000;
 
+/**
+ * Entidad Pedido: gestiona líneas, importes y transiciones de estado del pedido (HU-07, HU-08).
+ */
 class Pedido
 {
+    /**
+     * @param {object} params
+     * @param {string} params.id_pedido
+     * @param {string} params.id_cliente
+     * @param {string} params.id_restaurante
+     * @param {string|null} [params.id_repartidor=null]
+     * @param {string} [params.estado="PENDIENTE_ACEPTACION"]
+     * @param {Array<object>} [params.lineas=[]]
+     * @param {number} [params.importe_total=0]
+     * @param {number} [params.gastos_envio=2.99]
+     * @param {string} params.metodo_pago
+     * @param {string|null} [params.codigo_promo=null]
+     * @param {string|null} [params.pin_entrega=null]
+     * @param {number} [params.distancia_km=0]
+     * @param {number|null} [params.tiempo_estimado_min=null]
+     * @param {string|null} [params.creado_en=null]
+     * @param {string|null} [params.entregado_en=null]
+     */
     constructor(
     {
         id_pedido,
@@ -49,6 +72,7 @@ class Pedido
         this.entregado_en = entregado_en;
     }
 
+    /** @returns {number} Subtotal de las líneas del pedido. */
     calcularSubtotal()
     {
         return this.lineas.reduce(
@@ -57,6 +81,7 @@ class Pedido
         );
     }
 
+    /** @param {Date|string} ahora @param {number} [margenMs] @returns {boolean} */
     estaExpiradoParaRestaurante(ahora, margenMs = MARGEN_RESPUESTA_RESTAURANTE_MS)
     {
         if (!this.creado_en)
@@ -67,6 +92,7 @@ class Pedido
         return transcurridoMs > margenMs;
     }
 
+    /** Cambia el estado de PENDIENTE_ACEPTACION a ACEPTADO. */
     aceptar()
     {
         if (this.estado !== EstadoPedido.PENDIENTE_ACEPTACION)
@@ -76,6 +102,7 @@ class Pedido
         this.estado = 'ACEPTADO';
     }
 
+    /** Cambia el estado de PENDIENTE_ACEPTACION a CANCELADO. */
     cancelar()
     {
         if (this.estado !== EstadoPedido.PENDIENTE_ACEPTACION)

@@ -11,8 +11,18 @@ const
     EstadoPedido
 } = require('../domain/estados');
 
+/**
+ * Servicio de aplicación para crear y modificar valoraciones y propinas (HU-16).
+ */
 class ValoracionServicio
 {
+    /**
+     * @param {object} deps
+     * @param {import("../repositories/ValoracionRepositorio").ValoracionRepositorio} deps.valoraciones
+     * @param {import("../repositories/PedidoRepositorio").PedidoRepositorio} deps.pedidos
+     * @param {import("../repositories/RepartidorRepositorio").RepartidorRepositorio|null} [deps.repartidores=null]
+     * @param {{ now: () => Date, nowIso: () => string }} deps.clock
+     */
     constructor(
     {
         valoraciones,
@@ -27,6 +37,7 @@ class ValoracionServicio
         this.clock = clock;
     }
 
+    /** Crea una valoración de 1 a 5 estrellas e ingresa la propina al repartidor (RN-17). @param {object} datos @returns {Valoracion} */
     crearValoracion(datos)
     {
         const
@@ -106,6 +117,7 @@ class ValoracionServicio
         return valoracion;
     }
 
+    /** Modifica una valoración dentro de las 24 h posteriores a la entrega (RN-17). @param {string} idValoracion @param {object} datos @returns {Valoracion} */
     modificarValoracion(idValoracion, datos)
     {
         const
@@ -158,6 +170,7 @@ class ValoracionServicio
         return this.valoraciones.save(valoracion);
     }
 
+    /** @param {number} puntuacion */
     _validarPuntuacion(puntuacion)
     {
         if (

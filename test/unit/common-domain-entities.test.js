@@ -6,11 +6,11 @@ const {
     EstadoAprobacion,
     EstadoReparto,
     MetodoPago,
-    Plato,
-    Restaurante,
-    Repartidor,
-    Pedido,
-} = require('../../src/domain');
+} = require('../../src/domain/estados');
+const { Plato } = require('../../src/domain/Plato');
+const { Restaurante } = require('../../src/domain/Restaurante');
+const { Repartidor } = require('../../src/domain/Repartidor');
+const { Pedido } = require('../../src/domain/Pedido');
 
 describe('Común · Entidades compartidas del dominio (SDD 2.2)', () => {
     test('Común · define los estados y enumerados del dominio', () => {
