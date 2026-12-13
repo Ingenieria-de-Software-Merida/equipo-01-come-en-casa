@@ -8,8 +8,12 @@ const
     EstadoReparto
 } = require('../domain/Reparto');
 
+/**
+ * Repositorio en memoria de ofertas de reparto indexado por id_reparto.
+ */
 class RepartoRepositorio extends InMemoryRepository
 {
+    /** @param {Reparto|object} reparto @returns {Reparto} */
     save(reparto)
     {
         const entidad = reparto instanceof Reparto ? reparto : new Reparto(reparto);
@@ -20,16 +24,19 @@ class RepartoRepositorio extends InMemoryRepository
         return super.save(entidad);
     }
 
+    /** @returns {Array<Reparto>} */
     findOfertasPendientes()
     {
         return this.findAll((reparto) => reparto.estado === EstadoReparto.OFERTADO);
     }
 
+    /** @param {string} idPedido @returns {Array<Reparto>} */
     findByPedido(idPedido)
     {
         return this.findAll((reparto) => reparto.id_pedido === idPedido);
     }
 
+    /** @param {string} idPedido @returns {Reparto|null} */
     findPendienteByPedido(idPedido)
     {
         return (

@@ -7,8 +7,12 @@ const
     Promocion
 } = require('../domain/Promocion');
 
+/**
+ * Repositorio en memoria de promociones indexado por código.
+ */
 class PromocionRepositorio extends InMemoryRepository
 {
+    /** @param {Promocion|object} promocion @returns {Promocion} */
     save(promocion)
     {
         const entidad = promocion instanceof Promocion ? promocion : new Promocion(promocion);
@@ -19,6 +23,7 @@ class PromocionRepositorio extends InMemoryRepository
         return super.save(entidad);
     }
 
+    /** @param {string} codigo @returns {Promocion|null} */
     findByCodigo(codigo)
     {
         if (!codigo)

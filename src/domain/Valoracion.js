@@ -1,7 +1,26 @@
+/** Ventana temporal de 24 h en milisegundos para modificar una valoración (RN-17). */
 const VENTANA_MODIFICACION_MS = 24 * 60 * 60 * 1000;
 
+/**
+ * Entidad Valoracion: representa la calificación de 1 a 5 estrellas, propina y ventana de 24 h (RN-17).
+ */
 class Valoracion
 {
+    /**
+     * @param {object} params
+     * @param {string} params.id_valoracion
+     * @param {string} params.id_pedido
+     * @param {string} params.id_cliente
+     * @param {string|null} [params.id_restaurante=null]
+     * @param {string|null} [params.id_repartidor=null]
+     * @param {number} params.puntuacion_restaurante
+     * @param {number} params.puntuacion_repartidor
+     * @param {number} [params.propina=0]
+     * @param {string} [params.comentario=""]
+     * @param {string|null} [params.entregado_en=null]
+     * @param {string|null} [params.creado_en=null]
+     * @param {string|null} [params.actualizado_en=null]
+     */
     constructor(
     {
         id_valoracion,
@@ -32,6 +51,7 @@ class Valoracion
         this.actualizado_en = actualizado_en;
     }
 
+    /** @param {Date|string} ahora @param {number} [ventanaMs] @returns {boolean} */
     esModificable(ahora, ventanaMs = VENTANA_MODIFICACION_MS)
     {
         const referencia = this.entregado_en || this.creado_en;

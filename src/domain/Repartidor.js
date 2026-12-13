@@ -1,7 +1,22 @@
+/** Número de rechazos consecutivos a partir del cual se penaliza la prioridad (RN-18). */
 const LIMITE_RECHAZOS_CONSECUTIVOS = 5;
 
+/**
+ * Entidad Repartidor: gestiona disponibilidad, prioridad y rechazos consecutivos (RN-18).
+ */
 class Repartidor
 {
+    /**
+     * @param {object} params
+     * @param {string} params.id_repartidor
+     * @param {string|null} [params.id_usuario=null]
+     * @param {string} params.nombre
+     * @param {string} [params.vehiculo="MOTO"]
+     * @param {boolean} [params.disponible=true]
+     * @param {number} [params.prioridad=2]
+     * @param {number} [params.rechazos_consecutivos=0]
+     * @param {number} [params.saldo_efectivo_pendiente=0]
+     */
     constructor(
     {
         id_repartidor,
@@ -24,6 +39,7 @@ class Repartidor
         this.saldo_efectivo_pendiente = saldo_efectivo_pendiente;
     }
 
+    /** Resetea a 0 el contador de rechazos consecutivos. */
     registrarAceptacion()
     {
         this.rechazos_consecutivos = 0;
@@ -34,6 +50,7 @@ class Repartidor
         this.registrarAceptacion();
     }
 
+    /** Incrementa rechazos y penaliza prioridad si alcanza el límite (RN-18). @returns {number} */
     registrarRechazo()
     {
         this.rechazos_consecutivos += 1;
@@ -44,6 +61,7 @@ class Repartidor
         return this.rechazos_consecutivos;
     }
 
+    /** @param {number} [umbral] @returns {boolean} */
     tienePenalizacionPorRechazos(umbral = LIMITE_RECHAZOS_CONSECUTIVOS)
     {
         return this.rechazos_consecutivos >= umbral;

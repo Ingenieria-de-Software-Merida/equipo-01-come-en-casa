@@ -17,8 +17,21 @@ const
     MetodoPago
 } = require('../domain/estados');
 
+/**
+ * Servicio de aplicación para crear pedidos (HU-07) y gestionar la respuesta del restaurante (HU-08).
+ */
 class PedidoServicio
 {
+    /**
+     * @param {object} deps
+     * @param {import("../repositories/PedidoRepositorio").PedidoRepositorio} deps.pedidos
+     * @param {import("../repositories/RestauranteRepositorio").RestauranteRepositorio} deps.restaurantes
+     * @param {import("../repositories/InMemoryRepository").InMemoryRepository} deps.platos
+     * @param {import("../repositories/PromocionRepositorio").PromocionRepositorio} deps.promociones
+     * @param {import("./InMemoryPasarelaPago").InMemoryPasarelaPago} [deps.pasarelaPago]
+     * @param {import("./InMemoryNotificaciones").InMemoryNotificaciones} [deps.notificaciones]
+     * @param {{ now: () => Date, nowIso: () => string }} deps.clock
+     */
     constructor(
     {
         pedidos,
@@ -39,6 +52,7 @@ class PedidoServicio
         this.clock = clock;
     }
 
+    /** Crea un pedido validando RN-08, RN-09, RN-10, RN-11 y RN-15. @param {object} datos @returns {Pedido} */
     crearPedido(datos)
     {
         const
@@ -162,6 +176,7 @@ class PedidoServicio
         return pedido;
     }
 
+    /** @param {object} restaurante @param {Date} ahora */
     _validarCierreCocina(restaurante, ahora)
     {
         if (!restaurante.horario_cierre)
@@ -184,6 +199,7 @@ class PedidoServicio
         }
     }
 
+    /** @param {Array<object>} lineas @returns {{ subtotal: number, maxTcocina: number }} */
     _resolverLineas(lineas)
     {
         let subtotal = 0;
@@ -214,6 +230,7 @@ class PedidoServicio
         };
     }
 
+    /** Procesa la aceptación o rechazo del restaurante dentro de 5 min (RN-12). @returns {Pedido} */
     responderPedido(pedidoId, restauranteId, aceptado, motivo = null)
     {
         if (!pedidoId || !restauranteId || typeof aceptado !== 'boolean')

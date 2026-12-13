@@ -3,8 +3,12 @@ const
     BusinessRuleError
 } = require('../domain/BusinessRuleError');
 
+/** Duración máxima en minutos para pausar la recepción de pedidos (RN-04). */
 const MAX_PAUSA_MINUTOS = 60;
 
+/**
+ * Servicio de aplicación para pausar la recepción de pedidos en un restaurante (HU-04).
+ */
 class RestauranteServicio
 {
     /**
@@ -22,6 +26,7 @@ class RestauranteServicio
         this.clock = clock;
     }
 
+    /** Activa una pausa de hasta 60 min (RN-04). @param {string} restauranteId @param {number} duracionMinutos @returns {object} */
     pausarRecepcion(restauranteId, duracionMinutos)
     {
         const restaurante =

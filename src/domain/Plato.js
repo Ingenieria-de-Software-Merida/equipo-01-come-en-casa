@@ -1,5 +1,17 @@
+/**
+ * Entidad Plato: representa un plato ofertado por un restaurante.
+ */
 class Plato
 {
+    /**
+     * @param {object} params
+     * @param {string} params.id_plato
+     * @param {string} params.id_restaurante
+     * @param {string} params.nombre
+     * @param {number} params.precio
+     * @param {number} [params.tiempo_preparacion_min=15]
+     * @param {boolean} [params.disponible=true]
+     */
     constructor(
     {
         id_plato,
