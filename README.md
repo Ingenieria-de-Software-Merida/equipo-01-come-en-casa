@@ -40,10 +40,11 @@ Como repartidor, quiero tener un plazo de 60 segundos para aceptar o rechazar ca
 
 ### HU-13 · Asignar o reasignar pedido
 
-Como sistema o responsable de reparto, quiero asignar o reasignar pedidos a repartidores disponibles aplicando las reglas de negocio, reembolsos y notificaciones correspondientes, para garantizar una entrega ágil y trazable.
+Como sistema automatizado, quiero ofrecer la entrega al repartidor disponible según cercanía y prioridad y reembolsar al cliente si no hay disponibilidad, para coordinar la logística.
 
-- **CA1.** Dado que existe un pedido pendiente o asignado y hay repartidores disponibles, cuando se solicita la asignación o reasignación dentro de las reglas establecidas, entonces el sistema actualiza el reparto y registra los cambios correspondientes (`RN-18`, `RN-19`).
-- **CA2.** Dado que no hay repartidores disponibles dentro del plazo establecido (`15 min`) o la operación incumple una regla de negocio, cuando se intenta asignar o reasignar el pedido, entonces el sistema rechaza o cancela/reembolsa la operación según corresponda (`RN-21`).
+- **CA1.** Dado que un pedido entra en estado `"En preparación"`, cuando el sistema busca repartidor, entonces los ordena evaluando la menor distancia en línea recta y el nivel de prioridad (mayor valoración y menor acumulado de rechazos) (`RF-14`, `RN-18`, `RN-19`).
+- **CA2.** Dado que un repartidor acumula más de `5` rechazos o ausencias de respuesta consecutivas, cuando se registra la sexta omisión, entonces el sistema disminuye su prioridad de asignación (`RN-18`).
+- **CA3.** Dado que no existen repartidores disponibles o todos han rechazado la oferta, cuando finalizan las consultas, entonces el sistema cancela la orden, notifica a las partes e inicia el reembolso automático al cliente (`RN-21`, `RF-27`).
 - 
 ### HU-16 · Valorar servicio y dejar propina
 
