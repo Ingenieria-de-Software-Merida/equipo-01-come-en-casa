@@ -38,6 +38,13 @@ Como repartidor, quiero tener un plazo de 60 segundos para aceptar o rechazar ca
 - **CA1.** Dado que un repartidor recibe una propuesta de reparto, cuando pulsa «Aceptar» dentro del margen de `60 s` (`60 s` inclusive), entonces el sistema le asigna el pedido para su recogida y reinicia su contador de rechazos consecutivos (`RN-14`).
 - **CA2.** Dado que pasan `60 s` sin respuesta del repartidor (`61 s` o más) o si la rechaza activamente, cuando se agota el tiempo, entonces el sistema contabiliza la omisión como rechazo, reduce su prioridad si supera `5` rechazos consecutivos y transmite la propuesta al siguiente repartidor (`RN-14`, `RN-18`).
 
+### HU-13 · Asignar o reasignar pedido
+
+Como sistema o responsable de reparto, quiero asignar o reasignar pedidos a repartidores disponibles aplicando las reglas de negocio, reembolsos y notificaciones correspondientes, para garantizar una entrega ágil y trazable.
+
+- **CA1.** Dado que existe un pedido pendiente o asignado y hay repartidores disponibles, cuando se solicita la asignación o reasignación dentro de las reglas establecidas, entonces el sistema actualiza el reparto y registra los cambios correspondientes (`RN-18`, `RN-19`).
+- **CA2.** Dado que no hay repartidores disponibles dentro del plazo establecido (`15 min`) o la operación incumple una regla de negocio, cuando se intenta asignar o reasignar el pedido, entonces el sistema rechaza o cancela/reembolsa la operación según corresponda (`RN-21`).
+- 
 ### HU-16 · Valorar servicio y dejar propina
 
 Como cliente, quiero calificar de 1 a 5 estrellas al restaurante y repartidor, dejar propina y modificar la valoración durante 24 horas, para dar retroalimentación del servicio.
@@ -139,6 +146,26 @@ Rechazo por expiración (`409 Conflict` · `RN-14`):
 }
 ```
 
+### `POST /deliveries/assign` · HU-13
+
+Petición aceptada (`200 OK`):
+
+```http
+POST /deliveries/assign
+Content-Type: application/json
+
+{
+  "id_pedido": "PED-10"
+}
+```
+Cancelación y reembolso sin repartidores tras 15 min (409 Conflict · RN-21):
+
+```json
+{
+  "reason": "No hay repartidores disponibles tras 15 minutos"
+}
+```
+
 ### `POST /ratings` y `PATCH /ratings/:id` · HU-16
 
 Petición aceptada (`201 Created`):
@@ -178,4 +205,5 @@ npm test
 | HU-07 · Realizar y pagar pedido | `test/unit/HU-07-create-order.test.js` | `test/http/HU-07-create-order.test.js` |
 | HU-08 · Aceptar o rechazar pedido | `test/unit/HU-08-respond-order.test.js` | `test/http/HU-08-respond-order.test.js` |
 | HU-12 · Aceptar oferta de reparto | `test/unit/HU-12-accept-delivery.test.js` | `test/http/HU-12-accept-delivery.test.js` |
+| HU-13 · Asignar o reasignar pedido | `test/unit/HU-13-assign-order.test.js` | `test/http/HU-13-assign-order.test.js` |
 | HU-16 · Valorar servicio y propina | `test/unit/HU-16-rate-service.test.js` | `test/http/HU-16-rate-service.test.js` |
