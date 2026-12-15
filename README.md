@@ -159,7 +159,7 @@ Content-Type: application/json
   "id_pedido": "PED-10"
 }
 ```
-Cancelación y reembolso sin repartidores tras 15 min (409 Conflict · RN-21):
+Cancelación y reembolso sin repartidores tras 15 min (`409 Conflict` · `RN-21`):
 
 ```json
 {
