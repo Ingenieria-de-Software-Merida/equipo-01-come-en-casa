@@ -208,9 +208,7 @@ class RepartoServicio
         const ahora = this.clock.now();
         const previos = this.repartos.findByPedido(idPedido);
         const excluidos = previos
-            .filter((r) =>
-                [EstadoReparto.RECHAZADO, EstadoReparto.EXPIRADO].includes(r.estado),
-            )
+            .filter((r) => [EstadoReparto.RECHAZADO, EstadoReparto.EXPIRADO].includes(r.estado), )
             .map((r) => r.id_repartidor);
 
         const disponibles = this.repartidores.findDisponibles(excluidos);
@@ -219,9 +217,9 @@ class RepartoServicio
         if (ordenados.length === 0)
         {
             const referenciaTiempo = pedido.preparacion_iniciada_en || pedido.creado_en;
-            const transcurridoMs = referenciaTiempo
-                ? new Date(ahora).getTime() - new Date(referenciaTiempo).getTime()
-                : PLAZO_SIN_REPARTIDORES_MS;
+            const transcurridoMs = referenciaTiempo ?
+                new Date(ahora).getTime() - new Date(referenciaTiempo).getTime() :
+                PLAZO_SIN_REPARTIDORES_MS;
 
             if (transcurridoMs >= PLAZO_SIN_REPARTIDORES_MS || excluidos.length > 0)
             {
@@ -285,9 +283,9 @@ class RepartoServicio
 
         this.repartidores.save(repartidor);
 
-        const reasignadoA = idPedido
-            ? this._reasignarSiguiente(idPedido, this.clock.now())
-            : null;
+        const reasignadoA = idPedido ?
+            this._reasignarSiguiente(idPedido, this.clock.now()) :
+            null;
 
         return {
             repartidor,
