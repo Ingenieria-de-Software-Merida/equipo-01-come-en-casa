@@ -163,7 +163,7 @@ Cancelación y reembolso sin repartidores tras 15 min (409 Conflict · RN-21):
 
 ```json
 {
-  "reason": "No hay repartidores disponibles tras 15 minutos"
+  "reason": "No hay repartidores disponibles; el pedido ha sido cancelado y reembolsado"
 }
 ```
 
