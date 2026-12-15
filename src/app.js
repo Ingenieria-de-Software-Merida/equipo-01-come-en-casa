@@ -114,6 +114,8 @@ function createApp(dependencies = {})
         repartos: deps.repartos,
         repartidores: deps.repartidores,
         pedidos: deps.pedidos,
+        pasarelaPago: deps.pasarelaPago,
+        notificaciones: deps.notificaciones,
         clock: deps.clock,
     });
 

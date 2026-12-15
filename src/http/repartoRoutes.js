@@ -1,7 +1,7 @@
 const express = require('express');
 
 /**
- * Rutas HTTP para la gestión de ofertas de reparto (HU-12).
+ * Rutas HTTP para la gestión de ofertas y asignación de reparto (HU-12 y HU-13).
  *
  * @param {import('../services/RepartoServicio').RepartoServicio} service
  * @returns {import('express').Router}
@@ -9,6 +9,13 @@ const express = require('express');
 function createRepartoRoutes(service)
 {
     const routes = express.Router();
+
+    routes.post('/assign', (req, res) =>
+    {
+        const idPedido = req.body && req.body.id_pedido;
+        const oferta = service.asignarPedido(idPedido);
+        res.status(200).json(oferta);
+    });
 
     routes.post('/:id/accept', (req, res) =>
     {
