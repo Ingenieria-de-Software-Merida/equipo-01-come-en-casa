@@ -77,3 +77,23 @@ Se han realizado 16 pruebas unitarias y 9 pruebas HTTP. También se ha comprobad
 Para confirmar la entrega, el pedido debe encontrarse en estado `EN_REPARTO`, tener un PIN asignado y estar asociado a un reparto aceptado por el repartidor correspondiente.
 
 La generación y comunicación del PIN, la recogida del pedido y la gestión de la disponibilidad del repartidor no se han implementado en esta historia. Las pruebas preparan los datos necesarios para comprobar la confirmación de entrega.
+
+## Referencias al SRS y al SDD
+
+La implementación de la HU-15 se basa en los siguientes apartados de la documentación del equipo:
+
+- SRS: CU-16, Entregar y confirmar pedido.
+- SRS: RF-18, confirmación de entrega mediante PIN.
+- SRS: RN-16, código PIN de cuatro dígitos.
+- SDD: apartado 2.4, Contratos e interfaces.
+  Operación Reparto.confirmarEntrega(pedidoId, repartidorId, pin).
+
+En la implementación he separado las responsabilidades entre las clases Pedido, Reparto y RepartoServicio.
+
+El servicio recibe el identificador del reparto, localiza el pedido asociado y comprueba que el repartidor y el PIN son correctos.
+
+Si se cumplen las condiciones, el pedido pasa a ENTREGADO y el reparto a COMPLETADO, registrando la fecha de entrega para permitir la valoración posterior de la HU-16.
+
+Se mantiene el comportamiento definido en el contrato del SDD, aunque se ha adaptado la estructura de la operación a los servicios existentes en el backend.
+
+La notificación al restaurante y los flujos alternativos de soporte del CU-16 quedan fuera de la implementación del criterio de aceptación CA1 de esta práctica.

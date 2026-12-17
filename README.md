@@ -305,17 +305,21 @@ escribiendo primero las pruebas y después la implementación.
 
 | Fase | Commit | Ejecución CI | Resultado |
 | --- | --- | --- | --- |
-| Pruebas unitarias | 2c2b241 | CI #70 | RED |
-| Implementación del dominio | 219b39f | CI #71 | GREEN |
-| Pruebas del servicio | 73d64d0 | CI #72 | RED |
-| Implementación del servicio | 0907003 | CI #73 | GREEN |
-| Pruebas HTTP | b483a3f | CI #74 | RED |
-| Implementación del endpoint | 5748bbd | CI #75 | GREEN |
-| Integración con HU-16 | 9aa06e4 | CI #76 | GREEN |
+| Pruebas unitarias | 2c2b241 | [CI #70](https://github.com/Ingenieria-de-Software-Merida/equipo-01-come-en-casa/actions/runs/50070868421) | RED |
+| Implementación del dominio | 219b39f | [CI #71](https://github.com/Ingenieria-de-Software-Merida/equipo-01-come-en-casa/actions/runs/50073772947) | GREEN |
+| Pruebas del servicio | 73d64d0 | [CI #72](https://github.com/Ingenieria-de-Software-Merida/equipo-01-come-en-casa/actions/runs/50075365703) | RED |
+| Implementación del servicio | 0907003 | [CI #73](https://github.com/Ingenieria-de-Software-Merida/equipo-01-come-en-casa/actions/runs/50077035687) | GREEN |
+| Pruebas HTTP | b483a3f | [CI #74](https://github.com/Ingenieria-de-Software-Merida/equipo-01-come-en-casa/actions/runs/50093440762) | RED |
+| Implementación del endpoint | 5748bbd | [CI #75](https://github.com/Ingenieria-de-Software-Merida/equipo-01-come-en-casa/actions/runs/50095089203) | GREEN |
+| Integración con HU-16 | 9aa06e4 | [CI #76](https://github.com/Ingenieria-de-Software-Merida/equipo-01-come-en-casa/actions/runs/50095877056) | GREEN |
+| Documentación y datos precargados | 87827b4 | [CI #77](https://github.com/Ingenieria-de-Software-Merida/equipo-01-come-en-casa/actions/runs/50101900866) | GREEN |
 
-Las pruebas se ejecutan automáticamente mediante
-GitHub Actions.
+Las pruebas se ejecutan automáticamente mediante GitHub Actions.
 
-El último resultado obtenido antes de añadir los datos
-precargados ha sido de 99 pruebas superadas de 99,
-distribuidas en 22 suites.
+Se han realizado tres ciclos RED-GREEN correspondientes
+al dominio, al servicio y al endpoint HTTP.
+
+Después de añadir los datos precargados se han superado
+las 99 pruebas del proyecto, distribuidas en 22 suites.
+De estas pruebas, 25 corresponden a la HU-15.
+
