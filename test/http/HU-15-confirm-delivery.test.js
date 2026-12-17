@@ -186,4 +186,49 @@ describe('HU-15 - Pruebas HTTP de confirmacion de entrega', () => {
             .toBe(EstadoPedido.ENTREGADO);
     });
 
+
+    // Comprobamos la integracion de la HU-15 con la HU-16
+    test('HU-15 CA1 - Permitir valorar el pedido despues de la entrega', async () => {
+
+        const datosValoracion = {
+            id_pedido: 'PED-15',
+            id_cliente: 'CLI-01',
+            puntuacion_restaurante: 4,
+            puntuacion_repartidor: 5
+        };
+
+        // Antes de entregar el pedido no se puede valorar
+        const antes = await request(app)
+            .post('/ratings')
+            .send(datosValoracion);
+
+        expect(antes.status).toBe(409);
+
+        // Confirmamos la entrega con el PIN correcto
+        const entrega = await request(app)
+            .post('/deliveries/RPT-15/confirm')
+            .send({
+                id_repartidor: 'REP-01',
+                pin: '4821'
+            });
+
+        expect(entrega.status).toBe(200);
+
+        // Comprobamos que el pedido esta entregado
+        expect(pedidos.findById('PED-15').estado)
+            .toBe(EstadoPedido.ENTREGADO);
+
+        // Despues de la entrega el cliente puede valorar
+        const despues = await request(app)
+            .post('/ratings')
+            .send(datosValoracion);
+
+        expect(despues.status).toBe(201);
+        expect(despues.body.id_valoracion).toBeDefined();
+        expect(despues.body.puntuacion_restaurante).toBe(4);
+        expect(despues.body.puntuacion_repartidor).toBe(5);
+    });
+
+
+
 });
