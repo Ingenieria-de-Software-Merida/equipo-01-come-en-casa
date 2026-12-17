@@ -63,11 +63,18 @@ class Reparto
         this.respondido_en = new Date(ahora).toISOString();
     }
 
+    
     /** @param {Date|string} ahora */
     marcarExpirado(ahora)
     {
         this.estado = EstadoReparto.EXPIRADO;
         this.respondido_en = new Date(ahora).toISOString();
+    }
+
+    // Marcamos el reparto como completado (HU-15)
+    completar()
+    {
+        this.estado = EstadoReparto.COMPLETADO;
     }
 }
 
