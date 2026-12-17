@@ -41,10 +41,39 @@ del pedido.
 La fecha de entrega se guardará para permitir la valoración
 del servicio correspondiente a la HU-16.
 
-## Implementación prevista
+## Implementación
 
-- Pedido.js: validación del PIN y actualización del estado.
-- Reparto.js: finalización del reparto.
-- RepartoServicio.js: gestión de la confirmación de entrega.
-- Pruebas unitarias con Jest.
-- Pruebas HTTP con Supertest.
+Para implementar esta historia he utilizado las entidades y los servicios que ya estaban definidos en el proyecto.
+
+- `Pedido.js`: valida el formato del PIN, comprueba que coincide con el del pedido y actualiza su estado a `ENTREGADO`.
+- `Reparto.js`: cambia el estado del reparto a `COMPLETADO`.
+- `RepartoServicio.js`: comprueba que existen el pedido y el reparto, verifica el repartidor asignado y guarda los cambios en los repositorios.
+- `repartoRoutes.js`: permite realizar la confirmación mediante una petición HTTP.
+- Se registra la fecha de entrega utilizando el reloj del sistema para permitir las valoraciones de la HU-16.
+
+## Endpoint
+
+`POST /deliveries/:id/confirm`
+
+El identificador de la URL corresponde al reparto. En el cuerpo de la petición se indica el identificador del repartidor y el PIN.
+
+Respuestas posibles:
+
+- `200`: entrega confirmada correctamente.
+- `400`: PIN incorrecto, formato no válido o datos obligatorios ausentes.
+- `404`: pedido o reparto inexistente.
+- `409`: estado incorrecto, repartidor no asignado o entrega ya confirmada.
+
+## Pruebas realizadas
+
+- `test/unit/HU-15-confirm-delivery.test.js`
+- `test/unit/HU-15-confirm-delivery-service.test.js`
+- `test/http/HU-15-confirm-delivery.test.js`
+
+Se han realizado 16 pruebas unitarias y 9 pruebas HTTP. También se ha comprobado la integración con la HU-16, verificando que el cliente puede valorar el pedido después de confirmar su entrega.
+
+## Alcance y precondiciones
+
+Para confirmar la entrega, el pedido debe encontrarse en estado `EN_REPARTO`, tener un PIN asignado y estar asociado a un reparto aceptado por el repartidor correspondiente.
+
+La generación y comunicación del PIN, la recogida del pedido y la gestión de la disponibilidad del repartidor no se han implementado en esta historia. Las pruebas preparan los datos necesarios para comprobar la confirmación de entrega.
