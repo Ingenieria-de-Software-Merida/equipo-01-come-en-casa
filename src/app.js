@@ -78,7 +78,7 @@ const
 const
 {
     RepartidorServicio
- } = require('./services/RepartidorServicio');
+} = require('./services/RepartidorServicio');
 const
 {
     createRepartidorRoutes
@@ -129,7 +129,7 @@ function createApp(dependencies = {})
 
     app.use('/deliveries', createRepartoRoutes(repartoServicio));
 
-        const repartidorServicio = new RepartidorServicio(
+    const repartidorServicio = new RepartidorServicio(
     {
         repartidores: deps.repartidores,
     });

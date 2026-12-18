@@ -1,4 +1,7 @@
-const { BusinessRuleError } = require('../domain/BusinessRuleError');
+const
+{
+    BusinessRuleError
+} = require('../domain/BusinessRuleError');
 
 /**
  * Servicio de aplicación para gestionar la
@@ -6,7 +9,10 @@ const { BusinessRuleError } = require('../domain/BusinessRuleError');
  */
 class RepartidorServicio
 {
-    constructor({ repartidores })
+    constructor(
+    {
+        repartidores
+    })
     {
         this.repartidores = repartidores;
     }

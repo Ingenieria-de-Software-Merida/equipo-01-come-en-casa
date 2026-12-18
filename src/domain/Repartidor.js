@@ -1,6 +1,9 @@
 /** Número de rechazos consecutivos a partir del cual se penaliza la prioridad (RN-18). */
 const LIMITE_RECHAZOS_CONSECUTIVOS = 5;
-const { BusinessRuleError } = require('./BusinessRuleError');
+const
+{
+    BusinessRuleError
+} = require('./BusinessRuleError');
 /**
  * Entidad Repartidor: gestiona disponibilidad, prioridad y rechazos consecutivos (RN-18).
  */
