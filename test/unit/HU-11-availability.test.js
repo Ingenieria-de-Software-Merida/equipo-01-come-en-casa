@@ -43,7 +43,7 @@ describe('HU-11 · Gestionar disponibilidad de repartidor', () => {
         (valor) => {
             expect(() => {
                 repartidor.cambiarDisponibilidad(valor);
-            }).toThrow();
+            }).toThrow('La disponibilidad debe ser un booleano');
 
             expect(repartidor.disponible).toBe(true);
         }
