@@ -75,6 +75,14 @@ const
 {
     createRepartoRoutes
 } = require('./http/repartoRoutes');
+const
+{
+    RepartidorServicio
+ } = require('./services/RepartidorServicio');
+const
+{
+    createRepartidorRoutes
+} = require('./http/repartidorRoutes');
 
 /**
  * Crea la aplicación Express sin ponerla en marcha.
@@ -121,6 +129,12 @@ function createApp(dependencies = {})
 
     app.use('/deliveries', createRepartoRoutes(repartoServicio));
 
+        const repartidorServicio = new RepartidorServicio(
+    {
+        repartidores: deps.repartidores,
+    });
+
+    app.use('/drivers', createRepartidorRoutes(repartidorServicio));
     const pedidoServicio = new PedidoServicio(
     {
         pedidos: deps.pedidos,
