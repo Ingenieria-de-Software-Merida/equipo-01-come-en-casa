@@ -51,6 +51,15 @@ Como sistema automatizado, quiero ofrecer la entrega al repartidor disponible se
 - **CA1.** Dado que un pedido entra en estado `"En preparación"`, cuando el sistema busca repartidor, entonces los ordena evaluando la menor distancia en línea recta y el nivel de prioridad (mayor valoración y menor acumulado de rechazos) (`RF-14`, `RN-18`, `RN-19`).
 - **CA2.** Dado que un repartidor acumula más de `5` rechazos o ausencias de respuesta consecutivas, cuando se registra la sexta omisión, entonces el sistema disminuye su prioridad de asignación (`RN-18`).
 - **CA3.** Dado que no existen repartidores disponibles o todos han rechazado la oferta, cuando finalizan las consultas, entonces el sistema cancela la orden, notifica a las partes e inicia el reembolso automático al cliente (`RN-21`, `RF-27`).
+
+### HU-15 · Entregar y confirmar pedido
+
+Como repartidor, quiero solicitar el PIN de 4 dígitos al cliente para validar la entrega en su app, para registrar formalmente la finalización del reparto.
+
+- **CA1.** Dado que el repartidor llega a la dirección de entrega, cuando introduce el PIN de `4 dígitos` proporcionado por el cliente, el sistema valida el código, cambia el estado del pedido a `ENTREGADO`, completa el reparto y permite al cliente realizar una valoración (`RN-16`, `RF-18`).
+
+El PIN debe coincidir exactamente con el almacenado en el pedido. Si es incorrecto o no contiene cuatro cifras, se rechaza la operación sin modificar los estados.
+
 - 
 ### HU-16 · Valorar servicio y dejar propina
 
@@ -202,6 +211,46 @@ Cancelación y reembolso sin repartidores tras 15 min (`409 Conflict` · `RN-21`
 }
 ```
 
+### `POST /deliveries/:id/confirm` · HU-15
+
+Petición aceptada (`200 OK`):
+
+```http
+POST /deliveries/RPT-15/confirm
+Content-Type: application/json
+
+{
+  "id_repartidor": "REP-01",
+  "pin": "4821"
+}
+```
+
+Ejemplo de respuesta:
+
+```json
+{
+  "id_pedido": "PED-15",
+  "id_reparto": "RPT-15",
+  "estado_pedido": "ENTREGADO",
+  "estado_reparto": "COMPLETADO",
+  "entregado_en": "2026-12-17T12:00:00.000Z"
+}
+```
+
+Petición rechazada por PIN incorrecto (`400 Bad Request`):
+
+```http
+POST /deliveries/RPT-15/confirm
+Content-Type: application/json
+
+{
+  "id_repartidor": "REP-01",
+  "pin": "9999"
+}
+```
+
+Los estados del pedido y del reparto no se modifican.
+
 ### `POST /ratings` y `PATCH /ratings/:id` · HU-16
 
 Petición aceptada (`201 Created`):
@@ -244,4 +293,70 @@ npm test
 
 | HU-12 · Aceptar oferta de reparto | `test/unit/HU-12-accept-delivery.test.js` | `test/http/HU-12-accept-delivery.test.js` |
 | HU-13 · Asignar o reasignar pedido | `test/unit/HU-13-assign-order.test.js` | `test/http/HU-13-assign-order.test.js` |
+| HU-15 · Entregar y confirmar pedido | `test/unit/HU-15-confirm-delivery.test.js` y `test/unit/HU-15-confirm-delivery-service.test.js` | `test/http/HU-15-confirm-delivery.test.js` |
 | HU-16 · Valorar servicio y propina | `test/unit/HU-16-rate-service.test.js` | `test/http/HU-16-rate-service.test.js` |
+
+## 4. Datos precargados
+
+Los datos iniciales del backend se encuentran en `data/preloaded.json`.
+
+### HU-15 · Entregar y confirmar pedido
+
+| Dato | Identificador | Descripción |
+| --- | --- | --- |
+| Pedido | PED-15 | Pedido en estado EN_REPARTO |
+| Reparto | RPT-15 | Reparto en estado ACEPTADO |
+| Repartidor | REP-01 | Repartidor asignado al pedido |
+| Cliente | CLI-01 | Cliente que recibe el pedido |
+| PIN | 4821 | Código correcto de confirmación |
+
+Estos datos permiten probar la confirmación de entrega
+con un PIN correcto y con un PIN incorrecto.
+
+## 5. Pruebas
+
+### HU-15 · Entregar y confirmar pedido
+
+Se han realizado 25 pruebas automatizadas para comprobar
+el criterio de aceptación CA1 y la regla de negocio RN-16.
+
+| Archivo | Pruebas | Qué comprueba |
+| --- | --- | --- |
+| HU-15-confirm-delivery.test.js (unit) | 9 | Validación del PIN y estado del pedido |
+| HU-15-confirm-delivery-service.test.js | 7 | Confirmación del pedido y del reparto |
+| HU-15-confirm-delivery.test.js (http) | 9 | Endpoint, códigos HTTP e integración con HU-16 |
+
+Se comprueban tanto los casos correctos como los casos
+de error, los valores límite del PIN y que no se modifican
+los estados cuando se rechaza la entrega.
+
+También se comprueba que el cliente puede valorar el
+pedido después de confirmar su entrega.
+
+## 6. Evidencias de CI
+
+### HU-15 · Entregar y confirmar pedido
+
+Durante el desarrollo he seguido el ciclo RED-GREEN,
+escribiendo primero las pruebas y después la implementación.
+
+| Fase | Commit | Ejecución CI | Resultado |
+| --- | --- | --- | --- |
+| Pruebas unitarias | 2c2b241 | [CI #70](https://github.com/Ingenieria-de-Software-Merida/equipo-01-come-en-casa/actions/runs/50070868421) | RED |
+| Implementación del dominio | 219b39f | [CI #71](https://github.com/Ingenieria-de-Software-Merida/equipo-01-come-en-casa/actions/runs/50073772947) | GREEN |
+| Pruebas del servicio | 73d64d0 | [CI #72](https://github.com/Ingenieria-de-Software-Merida/equipo-01-come-en-casa/actions/runs/50075365703) | RED |
+| Implementación del servicio | 0907003 | [CI #73](https://github.com/Ingenieria-de-Software-Merida/equipo-01-come-en-casa/actions/runs/50077035687) | GREEN |
+| Pruebas HTTP | b483a3f | [CI #74](https://github.com/Ingenieria-de-Software-Merida/equipo-01-come-en-casa/actions/runs/50093440762) | RED |
+| Implementación del endpoint | 5748bbd | [CI #75](https://github.com/Ingenieria-de-Software-Merida/equipo-01-come-en-casa/actions/runs/50095089203) | GREEN |
+| Integración con HU-16 | 9aa06e4 | [CI #76](https://github.com/Ingenieria-de-Software-Merida/equipo-01-come-en-casa/actions/runs/50095877056) | GREEN |
+| Documentación y datos precargados | 87827b4 | [CI #77](https://github.com/Ingenieria-de-Software-Merida/equipo-01-come-en-casa/actions/runs/50101900866) | GREEN |
+
+Las pruebas se ejecutan automáticamente mediante GitHub Actions.
+
+Se han realizado tres ciclos RED-GREEN correspondientes
+al dominio, al servicio y al endpoint HTTP.
+
+Después de añadir los datos precargados se han superado
+las 99 pruebas del proyecto, distribuidas en 22 suites.
+De estas pruebas, 25 corresponden a la HU-15.
+

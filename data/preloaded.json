@@ -237,6 +237,20 @@
       "distancia_km": 1.8,
       "creado_en": "2026-12-10T12:00:00.000Z",
       "entregado_en": "2026-12-10T12:35:00.000Z"
+    },
+    {
+      "id_pedido": "PED-15",
+      "id_cliente": "CLI-01",
+      "id_restaurante": "RES-01",
+      "id_repartidor": "REP-01",
+      "estado": "EN_REPARTO",
+      "importe_total": 28,
+      "metodo_pago": "TARJETA",
+      "codigo_promo": null,
+      "pin_entrega": "4821",
+      "distancia_km": 2,
+      "creado_en": "2026-12-17T12:00:00.000Z",
+      "entregado_en": null
     }
   ],
   "repartos": [
@@ -253,6 +267,14 @@
       "id_repartidor": "REP-02",
       "estado": "OFERTADO",
       "ofrecido_en": "2026-12-12T18:00:00.000Z"
+    },
+    {
+      "id_reparto": "RPT-15",
+      "id_pedido": "PED-15",
+      "id_repartidor": "REP-01",
+      "estado": "ACEPTADO",
+      "ofrecido_en": "2026-12-17T12:05:00.000Z",
+      "aceptado_en": "2026-12-17T12:05:30.000Z"
     }
   ],
   "valoraciones": [

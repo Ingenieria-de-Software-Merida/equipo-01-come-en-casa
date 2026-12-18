@@ -169,6 +169,77 @@ class RepartoServicio
         };
     }
 
+
+    // Confirmamos la entrega del pedido mediante el PIN (HU-15)
+    confirmarEntrega(idReparto, { id_repartidor, pin } = {})
+    {
+        // Comprobamos los datos obligatorios
+        if (!idReparto || !id_repartidor)
+        {
+            throw new BusinessRuleError(400,
+                'El reparto y el repartidor son obligatorios');
+        }
+
+        // Buscamos el reparto
+        const reparto = this.repartos.findById(idReparto);
+
+        if (!reparto)
+        {
+            throw new BusinessRuleError(404,
+                'Reparto no encontrado');
+        }
+
+        // Comprobamos que el reparto ha sido aceptado
+        if (reparto.estado !== EstadoReparto.ACEPTADO)
+        {
+            throw new BusinessRuleError(409,
+                'El reparto no se encuentra aceptado');
+        }
+
+        // Comprobamos que corresponde al repartidor
+        if (reparto.id_repartidor !== id_repartidor)
+        {
+            throw new BusinessRuleError(409,
+                'El reparto no corresponde al repartidor indicado');
+        }
+
+        // Buscamos el pedido asociado al reparto
+        const pedido = this.pedidos
+            ? this.pedidos.findById(reparto.id_pedido)
+            : null;
+
+        if (!pedido)
+        {
+            throw new BusinessRuleError(404,
+                'Pedido no encontrado');
+        }
+
+        // Comprobamos el repartidor asignado al pedido
+        if (pedido.id_repartidor !== id_repartidor)
+        {
+            throw new BusinessRuleError(409,
+                'El pedido no corresponde al repartidor indicado');
+        }
+
+        // Confirmamos el pedido y completamos el reparto
+        pedido.confirmarEntrega(pin, this.clock.now());
+        reparto.completar();
+
+        // Guardamos los cambios
+        this.pedidos.save(pedido);
+        this.repartos.save(reparto);
+
+        return {
+            id_pedido: pedido.id_pedido,
+            id_reparto: reparto.id_reparto,
+            estado_pedido: pedido.estado,
+            estado_reparto: reparto.estado,
+            entregado_en: pedido.entregado_en
+        };
+    }
+
+
+
     /**
      * Asigna o reasigna un pedido en estado EN_PREPARACION según distancia y prioridad (HU-13, CA1 y CA3).
      *
