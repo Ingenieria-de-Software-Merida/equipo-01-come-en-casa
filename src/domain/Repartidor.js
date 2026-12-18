@@ -1,6 +1,6 @@
 /** Número de rechazos consecutivos a partir del cual se penaliza la prioridad (RN-18). */
 const LIMITE_RECHAZOS_CONSECUTIVOS = 5;
-
+const { BusinessRuleError } = require('./BusinessRuleError');
 /**
  * Entidad Repartidor: gestiona disponibilidad, prioridad y rechazos consecutivos (RN-18).
  */
@@ -37,6 +37,23 @@ class Repartidor
         this.prioridad = prioridad;
         this.rechazos_consecutivos = rechazos_consecutivos;
         this.saldo_efectivo_pendiente = saldo_efectivo_pendiente;
+    }
+
+    /**
+     * Cambiamos la disponibilidad del repartidor (HU-11, RF-15).
+     * @param {boolean} disponible
+     */
+    cambiarDisponibilidad(disponible)
+    {
+        if (typeof disponible !== 'boolean')
+        {
+            throw new BusinessRuleError(
+                400,
+                'La disponibilidad debe ser un booleano'
+            );
+        }
+
+        this.disponible = disponible;
     }
 
     /** Resetea a 0 el contador de rechazos consecutivos. */
