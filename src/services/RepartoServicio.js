@@ -169,9 +169,12 @@ class RepartoServicio
         };
     }
 
-
     // Confirmamos la entrega del pedido mediante el PIN (HU-15)
-    confirmarEntrega(idReparto, { id_repartidor, pin } = {})
+    confirmarEntrega(idReparto,
+    {
+        id_repartidor,
+        pin
+    } = {})
     {
         // Comprobamos los datos obligatorios
         if (!idReparto || !id_repartidor)
@@ -204,9 +207,9 @@ class RepartoServicio
         }
 
         // Buscamos el pedido asociado al reparto
-        const pedido = this.pedidos
-            ? this.pedidos.findById(reparto.id_pedido)
-            : null;
+        const pedido = this.pedidos ?
+            this.pedidos.findById(reparto.id_pedido) :
+            null;
 
         if (!pedido)
         {
@@ -237,8 +240,6 @@ class RepartoServicio
             entregado_en: pedido.entregado_en
         };
     }
-
-
 
     /**
      * Asigna o reasigna un pedido en estado EN_PREPARACION según distancia y prioridad (HU-13, CA1 y CA3).

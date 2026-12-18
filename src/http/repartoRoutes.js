@@ -24,11 +24,12 @@ function createRepartoRoutes(service)
         res.status(200).json(resultado);
     });
 
-        // Confirmamos la entrega mediante el PIN (HU-15)
+    // Confirmamos la entrega mediante el PIN (HU-15)
     routes.post('/:id/confirm', (req, res) =>
     {
         const resultado = service.confirmarEntrega(
-            req.params.id, req.body || {});
+            req.params.id, req.body ||
+            {});
         res.status(200).json(resultado);
     });
 

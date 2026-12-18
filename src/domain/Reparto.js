@@ -63,7 +63,6 @@ class Reparto
         this.respondido_en = new Date(ahora).toISOString();
     }
 
-    
     /** @param {Date|string} ahora */
     marcarExpirado(ahora)
     {
