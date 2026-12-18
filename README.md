@@ -31,6 +31,12 @@ Como restaurante, quiero disponer de un temporizador de 5 minutos para aceptar o
 - **CA1.** Dado que se recibe un pedido en la tableta del restaurante, cuando el personal pulsa «Aceptar» antes de `5 min` (`5:00` inclusive), entonces el sistema cambia el estado del pedido a aceptado (`ACEPTADO`) y notifica la confirmación al cliente (`RN-12`).
 - **CA2.** Dado que transcurren `5 min` sin respuesta por parte del restaurante (`5:01` o más) o lo rechaza, cuando el contador llega a cero, entonces el sistema cancela la orden automáticamente y efectúa el reembolso total e íntegro al cliente (`RN-12`).
 
+### HU-11 · Gestionar disponibilidad del repartidor
+
+Como repartidor, quiero cambiar mi estado a conectado o desconectado en la aplicación, para señalar si me encuentro disponible para recibir asignaciones.
+
+- **CA1.** Dado que un repartidor se encuentra conectado (`disponible = true`), cuando cambia su estado a desconectado (`disponible = false`), entonces el sistema excluye su perfil de las siguientes ofertas de reparto una vez procesado el cambio (`RF-15`).
+
 ### HU-12 · Aceptar oferta de reparto
 
 Como repartidor, quiero tener un plazo de 60 segundos para aceptar o rechazar cada oferta de entrega, para decidir la aceptación del servicio.
@@ -125,6 +131,35 @@ Rechazo por expiración (`409 Conflict` · `RN-12`):
   "reason": "El plazo de 5 minutos para aceptar el pedido ha expirado"
 }
 ```
+### `PATCH /drivers/:id/availability` · HU-11
+
+Petición aceptada (`200 OK`):
+
+```http
+PATCH /drivers/REP-01/availability
+Content-Type: application/json
+
+{
+  "disponible": false
+}
+```
+
+Rechazo por disponibilidad inválida (`400 Bad Request`):
+
+```json
+{
+  "reason": "La disponibilidad debe ser un booleano"
+}
+```
+
+Rechazo por repartidor inexistente (`404 Not Found`):
+
+```json
+{
+  "reason": "Repartidor no encontrado"
+}
+```
+
 
 ### `POST /deliveries/:id/accept` · HU-12
 
@@ -205,6 +240,8 @@ npm test
 | HU-04 · Pausar recepción | `test/unit/HU-04-pause-orders.test.js` | `test/http/HU-04-pause-orders.test.js` |
 | HU-07 · Realizar y pagar pedido | `test/unit/HU-07-create-order.test.js` | `test/http/HU-07-create-order.test.js` |
 | HU-08 · Aceptar o rechazar pedido | `test/unit/HU-08-respond-order.test.js` | `test/http/HU-08-respond-order.test.js` |
+| HU-11 · Gestionar disponibilidad | `test/unit/HU-11-availability.test.js` | `test/http/HU-11-availability.test.js` |
+
 | HU-12 · Aceptar oferta de reparto | `test/unit/HU-12-accept-delivery.test.js` | `test/http/HU-12-accept-delivery.test.js` |
 | HU-13 · Asignar o reasignar pedido | `test/unit/HU-13-assign-order.test.js` | `test/http/HU-13-assign-order.test.js` |
 | HU-16 · Valorar servicio y propina | `test/unit/HU-16-rate-service.test.js` | `test/http/HU-16-rate-service.test.js` |
