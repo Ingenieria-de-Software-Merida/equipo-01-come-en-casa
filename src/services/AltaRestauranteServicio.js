@@ -10,6 +10,20 @@ class AltaRestauranteServicio {
     }
 
     solicitarAlta(datosRestaurante) {
+
+        if(!datosRestaurante || typeof datosRestaurante !== 'object'){
+            throw new BusinessRuleError(400, 'Se deben de introducir los datos del restaurante.');
+        }
+        if(!datosRestaurante.id_usuario){
+            throw new BusinessRuleError(400, 'Se debe de introducir el ID del propietario.');
+        }
+        if(!datosRestaurante.nombre){
+            throw new BusinessRuleError(400, 'Se debe de introducir el nombre del restaurante.');
+        }
+        if(!datosRestaurante.cif){
+            throw new BusinessRuleError(400, 'Se debe de introducir el CIF del restaurante.');
+        }
+
         const existente = this.restaurantes.findAll((r) => r.id_usuario === datosRestaurante.id_usuario);
 
         if(existente.length > 0){
