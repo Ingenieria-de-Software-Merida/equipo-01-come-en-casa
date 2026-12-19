@@ -3,12 +3,12 @@ const { InMemoryNotificaciones } = require('../../src/services/InMemoryNotificac
 const { EstadoAprobacion } = require('../../src/domain/estados');
 const { AltaRestauranteServicio } = require('../../src/services/AltaRestauranteServicio');
 
-describe('HU-01 - Solicitar alta de restaurante (Pruebas unitarias)', () => {
+describe('HU-01 · Solicitar alta de restaurante (Pruebas unitarias)', () => {
   function buildServicio(restaurantesIniciales = []){
     const restaurantes = new RestauranteRepositorio(restaurantesIniciales);
     const notificaciones = new InMemoryNotificaciones();
 
-    const servicio = new AltaRestauranteServicio({ restaurantes, notificaciones });
+    const servicio = new AltaRestauranteServicio ({ restaurantes, notificaciones });
 
     return { servicio, restaurantes, notificaciones };
   } 
@@ -22,7 +22,7 @@ describe('HU-01 - Solicitar alta de restaurante (Pruebas unitarias)', () => {
       cif: 'A12345678'
     });
 
-    expect(solicitud.EstadoAprobacion).toBe(EstadoAprobacion.PENDIENTE);
+    expect(solicitud.estado_aprobacion).toBe(EstadoAprobacion.PENDIENTE);
 
     expect(restaurantes.findById('RES-01')).not.toBeNull();
 
@@ -56,17 +56,17 @@ describe('HU-01 - Solicitar alta de restaurante (Pruebas unitarias)', () => {
       id_restaurante: 'RES-01',
       id_usuario: 'USR-01',
       nombre: 'El Puchero de la Abuela',
-      cif: 'B12345678',
+      cif: 'A12345678',
       estado_aprobacion: EstadoAprobacion.APROBADO
       }
     ]);
 
-    expect(() => servicio.solicitarAlta({
+    const solicitud = servicio.solicitarAlta({
       id_restaurante: 'RES-02',
       id_usuario: 'USR-02',
       nombre: 'Casa Pepe',
-      cif: 'A12345678',
-    })).toThrow('Solo se permite un local por restaurante');
+      cif: 'B12345678',
+    });
     
     expect(solicitud.estado_aprobacion).toBe(EstadoAprobacion.PENDIENTE);
 
@@ -78,7 +78,7 @@ describe('HU-01 - Solicitar alta de restaurante (Pruebas unitarias)', () => {
       id_restaurante: 'RES-01',
       id_usuario: 'USR-01',
       nombre: 'El Puchero de la Abuela',
-      cif: 'B12345678',
+      cif: 'A12345678',
       estado_aprobacion: EstadoAprobacion.PENDIENTE
       }
     ]);
@@ -87,11 +87,9 @@ describe('HU-01 - Solicitar alta de restaurante (Pruebas unitarias)', () => {
       id_restaurante: 'RES-02',
       id_usuario: 'USR-01',
       nombre: 'El pucherito de la Abuela',
-      cif: 'A12345678',
+      cif: 'B12345678',
     })).toThrow('Solo se permite un local por restaurante');
     
-    expect(solicitud.estado_aprobacion).toBe(EstadoAprobacion.PENDIENTE);
-
-    expect(restaurantes.findAll()).toHaveLength(2);
+    expect(restaurantes.findAll()).toHaveLength(1);
   });
 });

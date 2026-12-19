@@ -2,7 +2,7 @@ const request = require('supertest');
 const { createApp } = require('../../src/app');
 const { RestauranteRepositorio } = require('../../src/repositories/RestauranteRepositorio');
 const { InMemoryNotificaciones } = require('../../src/services/InMemoryNotificaciones');
-const { EstadoAprobacion } = require('../../src/domain/domain/estados');
+const { EstadoAprobacion } = require('../../src/domain/estados');
 
 describe('HU-01 · POST /restaurants (Pruebas HTTP)', () => {
     function buildApp(restaurantesIniciales = []){
@@ -12,7 +12,7 @@ describe('HU-01 · POST /restaurants (Pruebas HTTP)', () => {
 
         const app = createApp({ restaurantes, notificaciones });
         
-        return { app, restaurantes, clock };
+        return { app, restaurantes, notificaciones };
     }
 
     test('HU-01 CA1 · Devuelve 201 al solicitar el alta correctamente', async () => {
@@ -29,7 +29,7 @@ describe('HU-01 · POST /restaurants (Pruebas HTTP)', () => {
 
         expect(res.status).toBe(201);
 
-        expect(res.body.estado_aprobacion).toBe('EstadoAprobacion.PENDIENTE');
+        expect(res.body.estado_aprobacion).toBe(EstadoAprobacion.PENDIENTE);
 
         expect(restaurantes.findById('RES-01')).not.toBeNull();
 
@@ -105,8 +105,8 @@ describe('HU-01 · POST /restaurants (Pruebas HTTP)', () => {
 
         expect(res.status).toBe(409);
 
-        expect(res.body.reason).toBe('Solo se permite un local por restaurante')
-
-        expect(res.body.reason).toBe('Restaurante no encontrado');
+        expect(res.body.reason).toBe('Solo se permite un local por restaurante');
+    
+        expect(restaurantes.findAll()).toHaveLength(1);
     });
 });
