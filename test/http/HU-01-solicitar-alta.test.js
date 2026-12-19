@@ -109,4 +109,34 @@ describe('HU-01 · POST /restaurants (Pruebas HTTP)', () => {
     
         expect(restaurantes.findAll()).toHaveLength(1);
     });
+
+    test.each([
+    ['id_usuario', 'Se debe de introducir el ID del propietario.'],
+    ['nombre', 'Se debe de introducir el nombre del restaurante.'],
+    ['cif','Se debe de introducir el CIF del restaurante.']
+  ])('HU-01 · Devuelve 400 si falta %s', async (campo, motivo) => {
+
+    const { app, restaurantes, notificaciones } = buildApp();
+
+    const datos = {
+      id_restaurante: 'RES-01',
+      id_usuario: 'USR-01',
+      nombre: 'El Puchero de la Abuela',
+      cif: 'A12345678'
+    };
+
+    delete datos[campo];
+
+    const res = await request(app)
+      .post('/restaurants')
+      .send(datos);
+
+    expect(res.status).toBe(400);
+
+    expect(res.body.reason).toBe(motivo);
+    
+    expect(restaurantes.findAll()).toHaveLength(0);
+
+    expect(notificaciones.enviadas).toHaveLength(0);
+  });
 });

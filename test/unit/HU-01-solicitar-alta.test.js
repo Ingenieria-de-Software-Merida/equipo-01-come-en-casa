@@ -92,4 +92,28 @@ describe('HU-01 · Solicitar alta de restaurante (Pruebas unitarias)', () => {
     
     expect(restaurantes.findAll()).toHaveLength(1);
   });
+
+  test.each([
+    ['id_usuario', 'Se debe de introducir el ID del propietario.'],
+    ['nombre', 'Se debe de introducir el nombre del restaurante.'],
+    ['cif','Se debe de introducir el CIF del restaurante.']
+  ])('HU-01 · Rechaza solicitudes sin %s', (campo, motivo) => {
+
+    const { servicio, restaurantes, notificaciones } = buildServicio();
+
+    const datos = {
+      id_restaurante: 'RES-01',
+      id_usuario: 'USR-01',
+      nombre: 'El Puchero de la Abuela',
+      cif: 'A12345678'
+    };
+
+    delete datos[campo];
+
+    expect(() => servicio.solicitarAlta(datos)).toThrow(motivo);
+
+    expect(restaurantes.findAll()).toHaveLength(0);
+
+    expect(notificaciones.enviadas).toHaveLength(0);
+  });
 });
