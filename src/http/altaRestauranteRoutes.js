@@ -14,4 +14,6 @@ function createAltaRestauranteRoutes(service)
     return routes;
 }
 
-module.exports = { createAltaRestauranteRoutes };
+module.exports = {
+    createAltaRestauranteRoutes
+};

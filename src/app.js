@@ -84,9 +84,15 @@ const
     createRepartidorRoutes
 } = require('./http/repartidorRoutes');
 
-const { AltaRestauranteServicio } = require('./services/AltaRestauranteServicio');
+const
+{
+    AltaRestauranteServicio
+} = require('./services/AltaRestauranteServicio');
 
-const { createAltaRestauranteRoutes } = require('./http/altaRestauranteRoutes');
+const
+{
+    createAltaRestauranteRoutes
+} = require('./http/altaRestauranteRoutes');
 
 /**
  * Crea la aplicación Express sin ponerla en marcha.
@@ -160,7 +166,8 @@ function createApp(dependencies = {})
 
     app.use('/restaurants', createRestauranteRoutes(restauranteServicio));
 
-    const altaRestauranteServicio = new AltaRestauranteServicio({
+    const altaRestauranteServicio = new AltaRestauranteServicio(
+    {
         restaurantes: deps.restaurantes,
         notificaciones: deps.notificaciones,
     });
