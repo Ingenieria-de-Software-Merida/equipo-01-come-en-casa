@@ -133,15 +133,15 @@ describe('HU-13 · Asignar o reasignar pedido (Pruebas unitarias)', () => {
         expect(oferta.id_repartidor).toBe('REP-B');
     });
 
-    test('HU-13 CA1 · Desempata por menor acumulado de rechazos si empatan distancia, prioridad y valoración', () => {
-        const { servicio } = buildContext({
-            repartidoresData: [
-                { id_repartidor: 'REP-MAS', disponible: true, prioridad: 3, rechazos_consecutivos: 3, valoracion_media: 4.5, distancia_km: 2.0 },
-                { id_repartidor: 'REP-MENOS', disponible: true, prioridad: 3, rechazos_consecutivos: 1, valoracion_media: 4.5, distancia_km: 2.0 },
-            ],
-        });
-        const oferta = servicio.asignarPedido({ id_pedido: 'PED-10' });
-        expect(oferta.id_repartidor).toBe('REP-MENOS');
+    test('HU-13 CA1 · Desempata por menor acumulado de rechazos cuando Repartidor no conserva valoración', () => {
+    const { servicio } = buildContext({
+        repartidoresData: [
+            { id_repartidor: 'REP-A', disponible: true, prioridad: 3, rechazos_consecutivos: 2, valoracion_media: 4.9, distancia_km: 2.0 },
+            { id_repartidor: 'REP-B', disponible: true, prioridad: 3, rechazos_consecutivos: 0, valoracion_media: 4.2, distancia_km: 2.0 },
+        ],
+    });
+    const oferta = servicio.asignarPedido({ id_pedido: 'PED-10' });
+    expect(oferta.id_repartidor).toBe('REP-B');
     });
 
     test('HU-13 CA1 · Excluye repartidores con disponible: false', () => {
