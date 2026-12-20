@@ -84,6 +84,10 @@ const
     createRepartidorRoutes
 } = require('./http/repartidorRoutes');
 
+const { AltaRestauranteServicio } = require('./services/AltaRestauranteServicio');
+
+const { createAltaRestauranteRoutes } = require('./http/altaRestauranteRoutes');
+
 /**
  * Crea la aplicación Express sin ponerla en marcha.
  * Así las pruebas HTTP la reciben con sus propios datos y la usan con Supertest
@@ -155,6 +159,13 @@ function createApp(dependencies = {})
     });
 
     app.use('/restaurants', createRestauranteRoutes(restauranteServicio));
+
+    const altaRestauranteServicio = new AltaRestauranteServicio({
+        restaurantes: deps.restaurantes,
+        notificaciones: deps.notificaciones,
+    });
+
+    app.use('/restaurants', createAltaRestauranteRoutes(altaRestauranteServicio));
 
     const valoracionServicio = new ValoracionServicio(
     {

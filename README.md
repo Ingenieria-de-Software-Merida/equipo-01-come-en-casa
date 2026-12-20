@@ -8,6 +8,16 @@ Equipo o estudiante: Equipo 1 (Jose Antonio, Eduardo, Antonio, Hassana y Gonzalo
 
 La especificación completa de cada historia de usuario se encuentra en `docs/HU-xx-especificacion.md`.
 
+### HU-01 · Solicitar alta de restaurante
+Permite solicitar el alta de un restaurante en Come en Casa.
+
+- **CA1**: Registra la solicitud en estado PENDIENTE y notifica al administrador.
+- **CA2**: Rechaza una segunda solicitud del mismo propietario.
+- **RN-01**: Cada propietario puede tener un único local registrado.
+
+También se comprueba que la solicitud incluya el identificador
+del propietario, el nombre del restaurante y el CIF.
+
 ### HU-07 · Realizar y pagar pedido
 
 Como cliente, quiero realizar y pagar mi pedido eligiendo método de pago y aplicando, si procede, una promoción disponible, para recibir la comida en mi domicilio con un tiempo estimado de entrega.
@@ -69,6 +79,84 @@ Como cliente, quiero calificar de 1 a 5 estrellas al restaurante y repartidor, d
 - **CA2.** Dado que el pedido aún no ha sido entregado, ya tiene una valoración registrada o han transcurrido más de `24 horas` desde la entrega (`24:01` o más), cuando el cliente intenta enviar o modificar una valoración, entonces el sistema rechaza la operación indicando el motivo correspondiente (`RN-17`).
 
 ## 2. Endpoints
+
+### `POST /restaurants` · HU-01 
+
+Petición aceptada (`201 Created` · `CA1`):
+
+```http
+POST /restaurants
+Content-Type: application/json
+
+{
+  "id_restaurante": "RES-01",
+  "id_usuario": "USR-01",
+  "nombre": "El Puchero de la Abuela",
+  "cif": "A12345678"
+}
+```
+Respuesta (`201 Created`):
+```json 
+{
+  "id_restaurante": "RES-01",
+  "id_usuario": "USR-01",
+  "nombre": "El Puchero de la Abuela",
+  "cif": "A12345678",
+  "estado_aprobacion": "PENDIENTE"
+}
+```
+
+La respuesta incluye los atributos predeterminados de la entidad Restaurante.
+
+Rechazo por segundo local del mismo propietario (`409 Conflict` · `CA2` · `RN-01`):
+
+```http
+POST /restaurants
+Content-Type: application/json
+
+{
+  "id_restaurante": "RES-02",
+  "id_usuario": "USR-01",
+  "nombre": "El Pucherito de la Abuela",
+  "cif": "B12345678"
+}
+```
+
+Respuesta (`409 Conflict`):
+
+```json
+{
+  "reason": "Solo se permite un local por restaurante"
+}
+```
+
+Este rechazo se produce cuando USR-01 ya tiene un restaurante registrado o una solicitud pendiente.
+
+Rechazo por identificador del propietario obligatorio (`400 Bad Request`):
+
+```json
+{
+  "reason": "Se debe de introducir el ID del propietario."
+}
+```
+
+Rechazo por nombre del restaurante obligatorio
+(`400 Bad Request`):
+
+```json
+{
+  "reason": "Se debe de introducir el nombre del restaurante."
+}
+```
+
+Rechazo por CIF obligatorio
+(`400 Bad Request`):
+
+```json
+{
+  "reason": "Se debe de introducir el CIF del restaurante."
+}
+```
 
 ### `POST /orders` · HU-07
 
